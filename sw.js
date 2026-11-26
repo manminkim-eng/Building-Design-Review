@@ -3,6 +3,7 @@
    Service Worker — 오프라인 캐시 + 버전 업데이트
    ARCHITECT KIM MANMIN
 
+   v6.1.1 (2026-11-26) — 탭 막대 📘 매뉴얼(절대주소 /manual/ · 프리캐시 제외) · F14 표기 정리.
    v6.1.0 (2026-11-26) — 신규. 편의시설 v6.1.6 sw 구조(문서 Network-first · 자기 접두어 캐시만 조회 ·
    allSettled 프리캐시 · R25 opaque 가드)를 그대로 쓰고 접두어만 'bdr-' 로 바꿨다.
    ⛔ navigate 분기를 제거하지 말 것. 제거하면 배포가 화면에 반영되지 않는다.
@@ -21,7 +22,7 @@ const mmMatch = (req, opt) => caches.keys()
   .then((ks) => ks.reduce((p, k) => p.then((r) => r || caches.open(k).then((c) => c.match(req, opt))), Promise.resolve(undefined)))
   .then((r) => (r && r.type === 'opaque' && req && req.mode === 'cors') ? undefined : r);
 
-const CACHE  = 'bdr-v6.1.0';   /* 2026-11-26 v6.1.0 신규 */
+const CACHE  = 'bdr-v6.1.1';   /* 2026-11-26 v6.1.1 매뉴얼 단추 · F14 표기 (매뉴얼은 프리캐시하지 않음) */
 const ORPHAN = [];
 const ASSETS = [
   './',

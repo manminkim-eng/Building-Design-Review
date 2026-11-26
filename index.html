@@ -744,7 +744,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
 @media (max-width:600px){ .fg-grid{grid-template-columns:1fr;} .fg-a4{grid-template-columns:repeat(2,1fr);} }
 @media print{ #fg-modal,.bff-figbtn,.bff-figopt{display:none!important;} .fg-a4{grid-template-columns:repeat(2,1fr);} .fg{border-color:#999;} }
 </style>
-<style id="bdr-css">/* 건축 설계검토 v6.1.0 (2026-11-26) — 도구 고유 규칙. 틀: 편의시설 v6.1.6(sif-* 공통 이름 그대로). 추가만 한다. 표에 min-width 를 걸지 않는다(§3-10). */
+<style id="bdr-css">/* 건축 설계검토 v6.1.1 (2026-11-26 — 매뉴얼 단추 · F14 표기) · v6.1.0 (2026-11-26) — 도구 고유 규칙. 틀: 편의시설 v6.1.6(sif-* 공통 이름 그대로). 추가만 한다. 표에 min-width 를 걸지 않는다(§3-10). */
 .bdr-fl-head,.bdr-fl-row{display:grid;grid-template-columns:58px minmax(0,1fr) 84px 84px 30px;gap:6px;align-items:center;}
 .bdr-fl-head{font-size:11px;font-weight:800;color:#785a28;margin-bottom:4px;padding:0 2px;}
 .bdr-fl-row{margin-bottom:6px;}
@@ -904,6 +904,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
     <button class="tb tab-btn" data-tab="elev" onclick="switchTab('elev')">🛗 승강기</button>
     <button class="tb tab-btn" data-tab="result" onclick="switchTab('result')">📄 검토서 미리보기</button>
     <button class="tb tab-btn" data-tab="reference" onclick="switchTab('reference')">⚖️ 법적 근거</button>
+    <a class="tb tb-manual" href="https://manminkim-eng.github.io/Building-Design-Review/manual/" target="_blank" rel="noopener" title="사용자 매뉴얼 (새 창)" onclick="if(navigator.onLine===false){event.preventDefault();mmToast('매뉴얼은 인터넷 연결 시 열립니다');}">📘 매뉴얼</a>
   </div>
 </nav>
 </div><!-- /.hdr-shell -->
@@ -984,7 +985,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
             <div><div class="field-label">대지 수평투영면적 (㎡)</div><input class="fire-input" type="number" min="0" step="0.01" id="siteRaw" value="1150" oninput="recalc()"/></div>
             <div><div class="field-label">건축선 후퇴 부분 (㎡)</div><input class="fire-input" type="number" min="0" step="0.01" id="setback" value="0" oninput="recalc()"/></div>
           </div>
-          <div class="field-label">도시 · 군계획시설(도로 · 공원 등)에 포함되는 대지 (㎡)</div>
+          <div class="field-label">도시 · 군계획시설(도로 · 공원 등)에 포함되는 대지 (㎡) <span style="font-weight:400;font-size:11px;color:#6b7280;">— 국계법 제47조제7항 설치 부지는 넣지 않음</span></div>
           <input class="fire-input mb12" type="number" min="0" step="0.01" id="cityPlan" value="0" oninput="recalc()"/>
           <div class="field-label">외벽(기둥) 중심선으로 둘러싸인 수평투영면적 (㎡)</div>
           <input class="fire-input mb8" type="number" min="0" step="0.01" id="bWall" value="520" oninput="recalc()"/>
@@ -1195,7 +1196,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
             <span class="card-badge">영 제90조 · 규칙 제9조</span>
           </div>
           <label class="vat-toggle"><input type="checkbox" id="ex90" onchange="recalc()"/><span>승용승강기를 비상용 승강기의 구조로 함(영 제90조제1항 단서)</span></label>
-          <label class="vat-toggle"><input type="checkbox" id="ex9c" onchange="recalc()"/><span>31m 넘는 층 4개층 이하 · 각 층 200㎡(불연 마감 500㎡) 이내마다 방화구획(규칙 제9조제3호)</span></label>
+          <label class="vat-toggle"><input type="checkbox" id="ex9c" onchange="recalc()"/><span>31m 넘는 층 4개층 이하 · 각 층 바닥면적 합계 200㎡(불연 마감 500㎡) 이내마다 방화구획(규칙 제9조제3호)</span></label>
           <div class="field-label">계획 — 비상용 승강기 (대)</div>
           <input class="fire-input" type="number" min="0" step="1" id="e1" value="0" oninput="recalc()"/>
           <div class="mini-calc" id="emInfo" style="margin-top:10px;">—</div>
@@ -1296,7 +1297,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
       <div class="ref-block">
         <div class="ref-block-header"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>면적 · 높이 · 층수 (영 제119조)</div>
         <div class="ref-block-body">
-          <div style="margin-bottom:10px;"><div class="sif-rt">대지면적 (제1호)</div><div class="sif-rd">수평투영면적에서 건축선과 도로 사이 대지면적, 도시 · 군계획시설(도로 · 공원 등)에 포함되는 대지면적을 뺍니다.</div></div>
+          <div style="margin-bottom:10px;"><div class="sif-rt">대지면적 (제1호)</div><div class="sif-rd">수평투영면적에서 건축선과 도로 사이 대지면적, 도시 · 군계획시설(도로 · 공원 등)에 포함되는 대지면적을 뺍니다. 다만 「국토의 계획 및 이용에 관한 법률」 제47조제7항에 따라 건축물 또는 공작물을 설치하는 도시 · 군계획시설의 부지는 빼지 않습니다(제1호나목 괄호).</div></div>
           <div style="border-top:1px solid #eef1f6;padding-top:10px;margin-bottom:10px;"><div class="sif-rt">건축면적 (제2호)</div><div class="sif-rd">외벽(기둥) 중심선 수평투영면적. 처마 · 차양 등이 1m 이상 돌출하면 끝에서 후퇴거리(전통사찰 4 · 축사 3(연결 6) · 한옥 2 · 충전시설 · 제로에너지 · 수소 2 · 그 밖 1m)를 물린 선으로 산정. 지표면 1m 이하 부분 · 통로 · 지하주차장 경사로 등 12항목은 산입하지 않습니다.</div></div>
           <div style="border-top:1px solid #eef1f6;padding-top:10px;margin-bottom:10px;"><div class="sif-rt">바닥면적 · 연면적 (제3 · 4호)</div><div class="sif-rd">노대는 면적 − 접한 가장 긴 외벽 길이 × 1.5m 를 산입. 필로티(통행 · 주차 전용 · 공동주택) · 승강기탑 · 계단탑 · 다락(층고 1.5m, 경사지붕 1.8m 이하) · 덕트 · 물탱크 · 정화조 등은 산입하지 않습니다. 용적률 연면적은 지하층 · 지상 부속 주차 · 피난안전구역 · 경사지붕 대피공간을 뺍니다.</div></div>
           <div style="border-top:1px solid #eef1f6;padding-top:10px;"><div class="sif-rt">높이 · 층수 (제5 · 9호)</div><div class="sif-rd">옥탑 수평투영면적 합계가 건축면적의 1/8(사업계획승인 공동주택 85㎡ 이하 1/6) 이하면 층수에 넣지 않고 높이는 12m 넘는 부분만 산입합니다. 지하층은 층수에 넣지 않습니다.</div></div>
@@ -1327,7 +1328,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
             <tr><td>3</td><td style="text-align:left;">공동주택 · 교육연구 · 노유자 · 그 밖의 시설</td><td>1대</td><td>1대 + 초과 3,000㎡ 이내마다 1대</td></tr>
           </tbody>
         </table>
-        <div class="sif-rd" style="margin-top:6px;">비고 1 — 8~15인승은 1대, 16인승 이상은 2대로 봅니다. 비고 2 — 같은 호 용도는 면적을 합산, 다른 호가 섞이면 ① 용도별 대수 합산과 ② 전체 면적에 가장 강한 기준을 적용한 대수 중 적은 대수. 비고 3 — 데이터센터는 서버실 · 전산실 면적을 뺍니다.<br/>비상용 — 31m 넘는 각 층 바닥면적 중 최대 1,500㎡ 이하 1대, 넘으면 1,500㎡를 넘는 3,000㎡ 이내마다 1대 추가. 설치 제외(규칙 제9조): ① 31m 넘는 층이 모두 거실 외 용도 ② 31m 넘는 층 바닥면적 합계 500㎡ 이하 ③ 31m 넘는 층 4개층 이하 · 200㎡(불연 마감 500㎡) 이내마다 방화구획.</div>
+        <div class="sif-rd" style="margin-top:6px;">비고 1 — 8~15인승은 1대, 16인승 이상은 2대로 봅니다. 비고 2 — 같은 호 용도는 면적을 합산, 다른 호가 섞이면 ① 용도별 대수 합산과 ② 전체 면적에 가장 강한 기준을 적용한 대수 중 적은 대수. 비고 3 — 데이터센터는 서버실 · 전산실 면적을 뺍니다.<br/>비상용 — 31m 넘는 각 층 바닥면적 중 최대 1,500㎡ 이하 1대, 넘으면 1,500㎡를 넘는 3,000㎡ 이내마다 1대 추가. 설치 제외(규칙 제9조): ① 31m 넘는 층이 모두 거실 외 용도 ② 31m 넘는 층 바닥면적 합계 500㎡ 이하 ③ 31m 넘는 층 4개층 이하 · 각 층 바닥면적 합계 200㎡(불연 마감 500㎡) 이내마다 방화구획.</div>
       </div>
     </div>
   </div><!-- /tab-reference -->
@@ -1336,7 +1337,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
 <script>
 /*ENGINE-BEGIN*/
 /* ══════════════════════════════════════════════════════════════
-   건축 설계검토 (면적 · 피난방화 · 승강기) v6.1.0 (2026-11-26) — 법령 데이터 · 계산 엔진
+   건축 설계검토 (면적 · 피난방화 · 승강기) v6.1.1 (2026-11-26 F14 표기 — 계산 변화 없음) · v6.1.0 (2026-11-26) — 법령 데이터 · 계산 엔진
    근거(lawmcp 법제처 원문 조회 2026-11-26):
    · 「건축법」 MST 288701 [시행 2026-11-12] 제49조 · 제64조 · 제84조
    · 「건축법 시행령」 MST 291715 [시행 2026-11-12] 제34조 · 제35조 · 제46조 · 제89조 · 제90조 · 제119조
@@ -1572,7 +1573,7 @@ function calcElev(I, A){
     em.needRaw = maxA<=1500 ? 1 : 1 + ceilPos((maxA-1500)/3000);
     if(sumR<=0) em.ex.push('설비규칙 제9조제1호 — 31m 넘는 각 층을 거실 외 용도로 사용');
     if(sumA<=500) em.ex.push('설비규칙 제9조제2호 — 31m 넘는 각 층 바닥면적 합계 '+r2(sumA)+'㎡ ≤ 500㎡');
-    if(over.length<=4 && I.ex9c) em.ex.push('설비규칙 제9조제3호 — 31m 넘는 층수 '+over.length+'개층 · 200㎡(불연마감 500㎡) 이내마다 방화구획');
+    if(over.length<=4 && I.ex9c) em.ex.push('설비규칙 제9조제3호 — 31m 넘는 층수 '+over.length+'개층 · 각 층 바닥면적 합계 200㎡(불연 마감 500㎡) 이내마다 방화구획');
     if(I.ex90) em.ex.push('영 제90조제1항 단서 — 승용승강기를 비상용 승강기 구조로 함');
     em.need = em.ex.length ? 0 : em.needRaw;
     em.ok = em.need ? em.plan >= em.need : null;
@@ -2038,9 +2039,9 @@ function mmOpenSheet(shots, base){
         + '<button class="mm-shot-btn" data-i="'+i+'">🖼 '+(i+1)+'쪽 저장</button></div>';
   });
   ov.innerHTML =
-    '<div class="mm-sheet" role="dialog" aria-modal="true" aria-label="산출서 저장">'
+    '<div class="mm-sheet" role="dialog" aria-modal="true" aria-label="검토서 저장">'
     + '<div class="mm-sheet-head"><div>'
-    +   '<div class="mm-sheet-title">산출서 저장 · 총 '+shots.length+'매</div>'
+    +   '<div class="mm-sheet-title">검토서 저장 · 총 '+shots.length+'매</div>'
     +   '<div class="mm-sheet-note">'+(shots.length>1?'브라우저가 연속 다운로드를 차단하므로 쪽별로 저장합니다.':'미리보기를 확인하고 저장하세요.')+'</div>'
     + '</div><button class="btn-export mm-btn-close" id="mm-sheet-x">✕ 닫기</button></div>'
     + '<div class="mm-sheet-body'+(shots.length>1?' multi':'')+'">'+body+'</div>'
@@ -2065,7 +2066,7 @@ function mmOpenSheet(shots, base){
 
 window.exportA4Jpg = function(){
   var el = document.getElementById('a4Page');
-  if(!el){ mmToast('산출서 미리보기 탭으로 이동 후 시도하세요'); return; }
+  if(!el){ mmToast('검토서 미리보기 탭으로 이동 후 시도하세요'); return; }
   if(!(window._s && window._s.FL)){ mmToast('⚠️ 먼저 검토 입력을 완료하세요'); return; }
   renderResult();
   mmToast('📸 JPG 생성 중...');

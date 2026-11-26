@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>건축 설계검토 사용자 매뉴얼 Ver-6.1 · MANMIN</title>
+<meta name="description" content="건축 설계검토(면적 · 피난방화 · 승강기) MANMIN Ver-6.1 사용자 매뉴얼 — 화면 기능, 기술기준(건축법 시행령 제34 · 35 · 46 · 89 · 90 · 119조, 피난방화규칙 제8 · 14조, 설비규칙 제9조 · 별표 1의2), 실무 작업 방법">
+<meta name="author" content="김만민 건축사 · ㈜대성건축사사무소">
+<meta name="theme-color" content="#785a28"><meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="./assets/fonts/manmin-fonts.css">
+<style>:root{--mh-a:#14110b;--mh-b:#785a28;--mh-c:#8f6b2e;--mh-accent:#f1cd7c;--mh-shadow:rgba(120,90,40,.35);--mh-btn-ink:#785a28;--mh-veil:0.25;--mh-bp:50%}
+
+:root{
+  --navy:#2D3A8C;--navy-d:#1F2A6B;--navy-l:#E9ECF8;--accent:#F4A261;--accent-d:#C97A3A;--accent-l:#FDF1E7;
+  --bg:#F8F9FA;--card:#FFFFFF;--text:#1A1A2E;--text2:#4A4F66;--line:#DDE1EA;--ok:#0F766E;--ng:#B42318;
+  --r:12px;--pad:24px;--shadow:0 4px 20px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--navy)}a:hover{color:var(--accent-d)}
+code,kbd,.mono{font-family:var(--font-mono);font-size:.9em}
+code{background:var(--navy-l);color:var(--navy-d);padding:1px 6px;border-radius:5px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff}
+/* 상단 */
+.top{position:relative;background:linear-gradient(135deg,var(--mh-a),var(--mh-b) var(--mh-bp),var(--mh-c));color:#fff;box-shadow:0 2px 20px var(--mh-shadow)}
+.top::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--mh-veil));pointer-events:none}
+.top-in{position:relative;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:40px 24px 32px}
+.eyebrow{font-family:var(--font-brand);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--mh-accent)}
+.top h1{font-size:28px;font-weight:900;margin:8px 0 6px;line-height:1.35}
+.top .sub{opacity:.9;margin:0}
+.mh-main{flex:1 1 640px;min-width:0}
+.mh-eb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mh-ver{font:700 11px var(--font-brand);background:var(--mh-accent);color:#1A1A2E;border-radius:999px;padding:1px 10px}
+.mh-meta{margin:12px 0 0;font-size:13px;color:rgba(255,255,255,.9)}
+.mh-act{display:flex;gap:10px;flex-wrap:wrap}
+.mh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font-size:15px;text-decoration:none}
+.mh-btn.pri{background:#fff;color:var(--mh-btn-ink);font-weight:700}
+.mh-btn.sec{border:1px solid rgba(255,255,255,.45);color:#fff}
+.mh-btn.pri:hover{background:var(--mh-accent);color:#1A1A2E}.mh-btn.sec:hover{background:rgba(255,255,255,.12);color:#fff}
+.mh-btn:focus-visible{outline:3px solid var(--mh-accent);outline-offset:2px}
+.mh-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;pointer-events:none}
+.mh-prog i{display:block;height:100%;width:0;background:var(--mh-accent)}
+.toc-sum{display:none}
+/* 레이아웃 */
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 16px;font-size:14px}
+nav.toc h2{font-size:13px;letter-spacing:.12em;color:var(--text2);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li a{display:block;padding:5px 8px;border-radius:8px;text-decoration:none;color:var(--text)}
+nav.toc li a:hover,nav.toc li a.on{background:var(--navy-l);color:var(--navy)}
+nav.toc li.sub a{padding-left:20px;font-size:13px;color:var(--text2)}
+main{min-width:0}
+section.ch{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:var(--pad) calc(var(--pad) + 8px);margin-bottom:28px}
+section.ch>h2{font-size:24px;font-weight:700;color:var(--navy);margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+section.ch>h2 .n{font-family:var(--font-brand);font-weight:700;font-size:14px;color:#fff;background:var(--navy);border-radius:8px;padding:2px 9px}
+section.ch>.lead{color:var(--text2);margin:0 0 18px}
+h3{font-size:19px;color:var(--navy-d);margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h3:first-of-type{border-top:0}
+h4{font-size:16px;margin:22px 0 8px}
+p{margin:8px 0}
+ul,ol{padding-left:22px}
+.note,.tip,.warn{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.note{background:var(--navy-l);border-left:4px solid var(--navy)}
+.tip{background:var(--accent-l);border-left:4px solid var(--accent)}
+.warn{background:#FEF3F2;border-left:4px solid var(--ng)}
+.note b:first-child,.tip b:first-child,.warn b:first-child{margin-right:6px}
+/* 표 */
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy-l);color:var(--navy-d);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--font-mono);white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+/* 그림 */
+figure.shot{margin:18px 0 26px}
+figure.shot .frame{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+figure.shot img{display:block;width:100%;height:auto}
+figure.narrow{max-width:420px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1A1A2E;font:700 13px/26px var(--font-mono);text-align:center;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+figcaption{font-size:14px;color:var(--text2);margin-top:8px}
+.fno{font-family:var(--font-mono);font-size:11px;background:var(--navy);color:#fff;border-radius:6px;padding:1px 7px;margin-right:8px}
+ol.legend{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 16px;font-size:14px}
+ol.legend li{display:flex;gap:8px;align-items:flex-start}
+ol.legend b{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);font:700 12px/22px var(--font-mono);text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+/* 단계 */
+.steps{counter-reset:st;list-style:none;padding:0;margin:16px 0}
+.steps>li{counter-increment:st;position:relative;padding:4px 0 18px 54px;border-left:2px solid var(--line);margin-left:18px}
+.steps>li:last-child{border-left-color:transparent}
+.steps>li::before{content:counter(st);position:absolute;left:-19px;top:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px/36px var(--font-mono);text-align:center;box-shadow:0 0 0 4px var(--bg)}
+.steps>li>b.t{display:block;font-size:17px;color:var(--navy-d);margin-bottom:2px}
+/* 수식 */
+.eq{font-family:var(--font-mono);background:#0F1630;color:#E8ECFF;border-radius:10px;padding:14px 18px;margin:12px 0;overflow-x:auto;font-size:14px;line-height:1.9;white-space:pre}
+.eq .c{color:#9AA6D6}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto}
+.svgbox svg{display:block;width:100%;min-width:640px;height:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:#fff}
+.card h5{margin:0 0 4px;font-size:15px;color:var(--navy)}
+.card p{margin:0;font-size:14px;color:var(--text2)}
+footer.foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--text2);font-size:13px}
+/* 라이트박스 */
+#lb{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:16px}
+#lb.open{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-size:18px;box-shadow:var(--shadow);cursor:pointer}
+/* 반응형 5단계 */
+@media (max-width:1240px){.wrap{grid-template-columns:230px minmax(0,1fr);gap:24px}}
+@media (max-width:1024px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}nav.toc ol{columns:2}}
+@media (max-width:760px){.pair{grid-template-columns:1fr}section.ch{padding:20px 18px}.top h1{font-size:24px}}
+@media (max-width:640px){nav.toc ol{columns:1}body{font-size:15px}}
+@media (max-width:480px){.wrap,.top-in{padding-left:16px;padding-right:16px}.pin{width:22px;height:22px;font-size:11px;line-height:22px}}
+@media (max-width:400px){section.ch>h2{font-size:20px}}
+/* v-mh1 D4 접이식 목차 · D9 터치 44px (≤1024px) */
+@media (max-width:1024px){
+  nav.toc{padding:0 16px}
+  nav.toc .toc-sum{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;list-style:none}
+  nav.toc .toc-sum::-webkit-details-marker{display:none}
+  nav.toc details:not([open]) ol,nav.toc details:not([open]) h2{display:none}
+  nav.toc details[open]{padding-bottom:12px}
+  nav.toc li a{display:flex;align-items:center;min-height:44px;padding:0 8px}
+}
+/* v-mh1 D5 좁은 화면 헤드 */
+@media (max-width:640px){
+  .top-in{padding:28px 16px 24px;gap:16px}.top h1{font-size:22px}.top .sub{font-size:13px}.mh-meta{font-size:12px}
+  .mh-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.mh-btn{padding:0 8px;font-size:14px}
+}
+@media (max-width:480px){.eyebrow{letter-spacing:.04em}.mh-eb{gap:8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* A4 인쇄 */
+@page{size:A4;margin:14mm 12mm 14mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:10.5pt}
+  nav.toc,.totop,#lb{display:none!important}
+  .wrap{display:block;padding:0}
+  section.ch{box-shadow:none;padding:0 0 8mm;margin:0;break-before:page}
+  main{padding-bottom:8mm}
+  section.ch:first-of-type{break-before:auto}
+  figure.shot,.tbl,.eq,.svgbox,.note,.tip,.warn,.steps>li{break-inside:avoid}
+  h3,h4{break-after:avoid}
+  .top{border-radius:0;box-shadow:none}
+  .mh-prog,.mh-act{display:none!important}
+  .mh-meta{color:#fff}
+  .pfoot{position:fixed;bottom:0;left:0;right:0;height:6mm;background:#fff;font-size:8pt;color:#666;border-top:1px solid #ccc;padding-top:1.5mm;display:flex;justify-content:space-between}
+}
+.pfoot{display:none}
+@media print{.pfoot{display:flex}}
+/* ── 좁은 화면 대응(r1 · 2026-10-12) : 화면 전용 — 인쇄·PDF에는 영향 없음 ── */
+@media screen and (max-width:640px){
+  .k1 td:first-child,.k1 th:first-child{white-space:normal}
+  /* 글 표(숫자 칸 없는 표) → 행마다 카드로 쌓기 */
+  .tbl.stack{border:0;border-radius:0;overflow:visible}
+  .tbl.stack table,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block;width:auto}
+  .tbl.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl.stack table{background:transparent}
+  .tbl.stack tr{border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;overflow:hidden}
+  .tbl.stack td{border-bottom:1px solid var(--line);padding:8px 12px}
+  .tbl.stack tr td:last-child{border-bottom:0}
+  .tbl.stack td:first-child{background:var(--navy-l);color:var(--navy-d);font-weight:700}
+  .tbl.stack td[data-th]:not(:first-child)::before{content:attr(data-th);display:block;font-size:12px;font-weight:700;color:var(--text2);margin-bottom:2px}
+  .tbl.stack.c2 td[data-th]:not(:first-child)::before{display:none}
+  .tbl.stack td:empty{display:none}
+  /* 숫자 표 → 표 모양 유지, 글자·여백 축소, 넘치면 좌우로 밀기(오른쪽 그림자로 표시) */
+  .tbl:not(.stack){background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/40px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(26,26,46,.22),transparent) right/12px 100% no-repeat scroll,#fff}
+  .tbl:not(.stack) table{font-size:13px;background:transparent}
+  .tbl:not(.stack) th,.tbl:not(.stack) td{padding:7px 8px}
+  /* 수식 → 줄바꿈 허용 */
+  .eq{white-space:pre-wrap;word-break:keep-all;font-size:13px;line-height:1.75;padding:12px 14px}
+  .eq .c{display:block;padding-left:1em}
+  .svgbox{position:relative}
+  .svgbox::after{content:"← 좌우로 밀어서 보기 →";display:block;text-align:center;font-size:12px;color:var(--text2);margin-top:6px;position:sticky;left:0}
+  ol.legend{grid-template-columns:1fr}
+  .steps>li{padding-left:34px;margin-left:14px}
+}
+.rev{white-space:nowrap}
+@media print{.rev{display:none}}
+/* v-mh1 D6 다크 모드(화면 전용 · 헤드 색 불변 · 그림과 흐름도는 흰 바탕 유지) */
+@media screen and (prefers-color-scheme:dark){
+  :root{--bg:#0F1420;--card:#171D2C;--text:#E6E8EF;--text2:#A9AFC3;--line:#2A3245;--navy-l:#232B45;--accent-l:#33281D;--shadow:0 4px 20px rgba(0,0,0,.35)}
+  a,section.ch>h2,h3,.steps>li>b.t,.card h5,nav.toc li a.on,nav.toc .toc-sum{color:#AEB8F5}
+  a:hover{color:#F4A261}
+  code{background:var(--navy-l);color:#C9D0FA}
+  kbd{background:var(--card);color:var(--text)}
+  table,.card,nav.toc,section.ch{background:var(--card)}
+  th{background:var(--navy-l);color:#C9D0FA}
+  .note{border-left-color:#7F8CE0}
+  .warn{background:#3A1F22}
+  .ok{color:#5EEAD4}.ng{color:#FDA29B}
+  figure.shot .frame,.svgbox{background:#fff;border-color:var(--line)}
+  .tbl.stack tr{background:var(--card)}
+  .tbl.stack td:first-child{color:#C9D0FA}
+  .tbl:not(.stack){background:var(--card)}
+}
+@media screen and (prefers-color-scheme:dark) and (max-width:640px){
+  .tbl:not(.stack){background:linear-gradient(to right,var(--card) 30%,rgba(23,29,44,0)) left/40px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,rgba(23,29,44,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),transparent) right/12px 100% no-repeat scroll,var(--card)}
+}
+</style>
+</head><body>
+<div class="mh-prog" aria-hidden="true"><i></i></div>
+<header class="top"><div class="top-in">
+<div class="mh-main">
+<div class="mh-eb"><span class="eyebrow">MANMIN ENGINEERING · USER MANUAL</span><span class="mh-ver">Ver-6.1</span></div>
+<h1>건축 설계검토 사용자 매뉴얼</h1>
+<p class="sub">층별 용도 · 면적 입력 → 면적 · 높이 · 층수 · 직통계단 · 피난계단 · 방화구획 · 승강기 대수 → A4 검토서 출력</p>
+<p class="mh-meta">2026-11-26 · 김만민 건축사 · ㈜대성건축사사무소 · 건축법 시행령 제34 · 35 · 46 · 89 · 90 · 119조 · 피난방화규칙 제8 · 14조 · 설비규칙 제9조 · 별표 1의2</p>
+</div>
+<div class="mh-act"><a class="mh-btn pri" href="../index.html" aria-label="건축 설계검토 열기">▶ 검토 도구 열기</a><a class="mh-btn sec" href="BDR_사용자매뉴얼_Ver-6.1.pdf" download>⤓ PDF (A4)</a></div>
+</div></header>
+<div class="wrap"><nav class="toc" aria-label="목차"><details open><summary class="toc-sum">목차 <span aria-hidden="true">▾</span></summary><h2>목차</h2><ol><li><a href="#ch0">0. 이 매뉴얼에 대하여</a></li><li><a href="#ch1">1. 한눈에 보기</a></li><li class="sub"><a href="#s1-1">화면 구성</a></li><li class="sub"><a href="#s1-2">작업 탭·근거 표시</a></li><li class="sub"><a href="#s1-3">설치·보관·매뉴얼</a></li><li><a href="#ch2">2. 3분 따라하기</a></li><li><a href="#ch3">3. 화면별 기능 상세</a></li><li class="sub"><a href="#s3-1">사업 정보·구조 조건</a></li><li class="sub"><a href="#s3-2">대지·건축면적</a></li><li class="sub"><a href="#s3-3">높이·층수</a></li><li class="sub"><a href="#s3-4">층별 용도·면적</a></li><li class="sub"><a href="#s3-5">노대·용적률 제외</a></li><li class="sub"><a href="#s3-6">요약 스트립·결과 배너</a></li><li class="sub"><a href="#s3-7">피난·방화 입력</a></li><li class="sub"><a href="#s3-8">피난·방화 판정</a></li><li class="sub"><a href="#s3-9">승강기</a></li><li class="sub"><a href="#s3-10">검토서 미리보기·출력</a></li><li class="sub"><a href="#s3-11">A4 검토서 구성</a></li><li class="sub"><a href="#s3-12">법적 근거 탭·판정 안내</a></li><li class="sub"><a href="#s3-13">입력 경고</a></li><li class="sub"><a href="#s3-14">모바일</a></li><li><a href="#ch4">4. 기술기준 해설</a></li><li class="sub"><a href="#s4-1">근거 법령</a></li><li class="sub"><a href="#s4-2">면적·높이·층수(영 제119조)</a></li><li class="sub"><a href="#s4-3">직통계단(영 제34조)</a></li><li class="sub"><a href="#s4-4">피난계단(영 제35조)</a></li><li class="sub"><a href="#s4-5">방화구획·대피공간(영 제46조)</a></li><li class="sub"><a href="#s4-6">승용승강기(별표 1의2)</a></li><li class="sub"><a href="#s4-7">비상용 승강기(영 제90조)</a></li><li class="sub"><a href="#s4-8">해석을 정한 부분</a></li><li class="sub"><a href="#s4-9">개정 메모</a></li><li class="sub"><a href="#s4-10">다루지 않는 것</a></li><li><a href="#ch5">5. 실무 작업 방법</a></li><li class="sub"><a href="#s5-1">단계별 절차</a></li><li class="sub"><a href="#s5-2">제출 전 확인</a></li><li class="sub"><a href="#s5-3">예제 B — 업무 고층</a></li><li class="sub"><a href="#s5-4">예제 C — 아파트 20층</a></li><li><a href="#ch6">6. 문제 해결·FAQ</a></li><li><a href="#ch7">부록</a></li><li class="sub"><a href="#a1">예제 입력값</a></li><li class="sub"><a href="#a2">버전 변경 내역</a></li><li class="sub"><a href="#a3">용어</a></li></ol></details></nav><main><style>
+#fig-s03_project,#fig-s04_cond,#fig-s05_site,#fig-s06_height,#fig-s07_floors,#fig-s08_balc,#fig-s09_farex,#fig-s11_egcond,#fig-s12_stcond,#fig-s13_relax,#fig-s14_egtbl,#fig-s15_stair,#fig-s16_fc,#fig-s17_elev,#fig-s18_em,#fig-s26_varB_stair,#fig-s27_varB_fc,#fig-s28_varB_em,#fig-s29_varB_elev,#fig-s30_varC_eg,#fig-s31_varC_stair,#fig-s32_varC_fc{max-width:560px}
+#fig-s20_a4page{max-width:560px}
+#fig-s22_help_howto,#fig-s23_help_method,#fig-s24_help_caution{max-width:640px}
+#fig-s33_neg{max-width:760px}
+.k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+.nw{white-space:nowrap}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.tri{grid-template-columns:1fr}}
+@media print{
+  figure.shot{max-width:none!important}
+  figure.shot .frame{width:fit-content;max-width:100%}
+  figure.shot img{width:auto;height:auto;max-width:100%;max-height:118mm}
+  #fig-s20_a4page img,#fig-s30_varC_eg img{max-height:205mm}
+  #fig-s13_relax img,#fig-s31_varC_stair img,#fig-s32_varC_fc img{max-height:150mm}
+  #fig-s22_help_howto img,#fig-s23_help_method img,#fig-s24_help_caution img{max-height:130mm}
+  figure.narrow img{max-height:105mm}
+  .pair{grid-template-columns:1fr 1fr}.tri{grid-template-columns:repeat(3,1fr)}
+  .brk .tbl{break-inside:auto}.brk tr{break-inside:avoid}.brk thead{display:table-header-group}
+}
+</style><section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
+<p class="lead">건축 설계검토는 층별 용도 · 바닥면적 · 거실면적을 한 번 넣으면 「건축법 시행령」 제119조의 면적 · 높이 · 층수, 제34조 · 제35조 · 제46조의 직통계단 · 피난계단 · 방화구획, 설비규칙 별표 1의2 · 영 제90조의 승용 · 비상용 승강기 대수를 한 번에 검토하고 A4 검토서로 출력하는 웹 도구입니다. 기본설계 단계에서 계단 · 구획 · 승강기 계획을 점검할 수 있도록 화면 순서대로 설명합니다.</p>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">내용</th></tr></thead><tbody><tr><td class="">대상 프로그램</td><td class="">건축 설계검토 <b>MANMIN Ver-6.1</b> (v6.1.1) — 탭 막대 「📘 매뉴얼」 단추로 이 문서가 열립니다</td></tr><tr><td class="">접속 주소</td><td class=""><a href="https://manminkim-eng.github.io/Building-Design-Review/" target="_blank" rel="noopener">manminkim-eng.github.io/Building-Design-Review</a></td></tr><tr><td class="">근거</td><td class="">「건축법 시행령」(2026.11.12. 시행) 제34조 · 제35조 · 제46조 · 제89조 · 제90조 · 제119조 · 「건축물의 피난ㆍ방화구조 등의 기준에 관한 규칙」(2026.10.6. 시행) 제8조 · 제14조 · 「건축물의 설비기준 등에 관한 규칙」(2026.8.24. 시행) 제9조 · 별표 1의2</td></tr><tr><td class="">예제</td><td class="">A = 앱 초기값(근생 + 업무 지상 8층 · 지하 1층) → 연면적 4,600㎡ · 승용 1대 · 직통계단 2개소 대상 · B = 업무 지상 12층 → 비상용 1대 · 특별피난계단 · C = 아파트 지상 20층 → 16층 이상 보행거리 40m · 대피공간</td></tr><tr><td class="">기준 시점</td><td class="">2026-11-26 — 화면 캡처 날짜 고정 · 시행령 2026.11.12. · 피난방화규칙 2026.10.6. · 설비규칙 2026.8.24. 시행본 기준(법령 원문 2026-11-26 확인)</td></tr></tbody></table></div></div>
+<div class="note"><b>표기</b>그림 위 주황색 번호(①②…)는 그림 아래 범례 번호와 같습니다. 그림을 누르면 크게 볼 수 있습니다. 단추 이름은 「인쇄 / PDF 저장」처럼 낫표로 적었습니다.</div>
+<div class="warn"><b>책임 한계</b>이 도구는 법령 문언을 옮겨 판정하는 설계 보조 프로그램입니다. 용도 분류, 피난층 지정, 「확인 필요」로 표시된 항목, 31m 넘는 층의 범위 같은 해석은 관할 허가권자가 정합니다(<a href="#s4-8">4-8</a>). 건폐율 · 용적률 한도, 피난안전구역 · 피난용승강기, 계단 · 복도의 구조 세부는 판정하지 않습니다(<a href="#s4-10">4-10</a>).</div>
+</section>
+<section class="ch" id="ch1"><h2><span class="n">01</span>한눈에 보기</h2>
+<p class="lead">설치 없이 브라우저에서 바로 실행되는 단일 페이지 앱(PWA)입니다. 입력은 내 PC 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+<div class="cards">
+<div class="card"><h5>무엇을 판정하나</h5><p>연면적 · 건폐율 · 용적률 값 · 높이 · 층수, 층별 직통계단 2개소 · 보행거리, 피난계단 · 특별피난계단, 방화구획 한도, 승용 · 비상용 승강기 대수</p></div>
+<div class="card"><h5>입력 한 벌</h5><p>층별 표(층 · 용도 · 바닥면적 · 거실면적)를 세 탭이 함께 씁니다. 한 칸을 바꾸면 모든 판정이 바로 바뀝니다</p></div>
+<div class="card"><h5>근거</h5><p>건축법 시행령 제34 · 35 · 46 · 89 · 90 · 119조 · 피난방화규칙 제8 · 14조 · 설비규칙 제9조 · 별표 1의2</p></div>
+<div class="card"><h5>출력</h5><p>A4 건축 설계검토서 — 면적 · 직통계단 · 피난계단 · 방화구획 · 승강기 · 유의사항(인쇄 · PDF · JPG)</p></div>
+</div>
+<div class="svgbox"><svg viewBox="0 0 900 210" role="img" aria-label="판정 흐름: 층별 용도 · 바닥면적 · 거실면적 한 벌을 넣으면 영 제119조로 면적 · 높이 · 층수를 산정하고, 그 값으로 영 제34조 · 제35조 · 제46조의 직통계단 · 피난계단 · 방화구획과 설비규칙 별표 1의2 · 영 제90조의 승강기 대수를 판정해 A4 검토서로 낸다">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2D3A8C"/></marker></defs>
+<style>.b{fill:#E9ECF8;stroke:#2D3A8C;stroke-width:1.5}.o{fill:#FDF1E7;stroke:#C97A3A;stroke-width:1.5}.t{font:600 14px 'Noto Sans KR','Noto Sans KR Local',sans-serif;fill:#1A1A2E}.s{font:12px 'Noto Sans KR','Noto Sans KR Local',sans-serif;fill:#4A4F66}.l{stroke:#2D3A8C;stroke-width:1.6;fill:none;marker-end:url(#ar)}</style>
+<rect class="b" x="10" y="40" width="200" height="110" rx="10"/><text class="t" x="24" y="70">① 층별 표</text><text class="s" x="24" y="94">층 · 용도</text><text class="s" x="24" y="114">바닥면적 · 거실면적</text><text class="s" x="24" y="134">구조 · 설비 조건</text>
+<rect class="b" x="240" y="40" width="200" height="110" rx="10"/><text class="t" x="254" y="70">② 면적 · 높이 · 층수</text><text class="s" x="254" y="94">영 제119조</text><text class="s" x="254" y="114">연면적 · 건폐율 · 용적률</text><text class="s" x="254" y="134">옥탑 1/8 · 층수 산입</text>
+<rect class="b" x="470" y="40" width="200" height="110" rx="10"/><text class="t" x="484" y="70">③ 피난 · 방화</text><text class="s" x="484" y="94">영 제34조 직통계단</text><text class="s" x="484" y="114">영 제35조 피난계단</text><text class="s" x="484" y="134">영 제46조 · 규칙 제14조</text>
+<rect class="o" x="700" y="40" width="190" height="110" rx="10"/><text class="t" x="714" y="70">④ 승강기</text><text class="s" x="714" y="94">설비규칙 별표 1의2</text><text class="s" x="714" y="114">영 제89 · 90조</text><text class="s" x="714" y="134">설비규칙 제9조</text>
+<path class="l" d="M210,95 L238,95"/><path class="l" d="M440,95 L468,95"/><path class="l" d="M670,95 L698,95"/>
+<text class="s" x="16" y="186">층별 표 한 벌을 세 탭이 함께 씁니다. 한 칸을 고치면 면적 · 피난 · 승강기 판정과 A4 검토서가 함께 바뀝니다.</text>
+</svg></div>
+<h3 id="s1-1">1-1. 화면 구성</h3>
+<figure class="shot" id="fig-s01_overview"><div class="frame"><img src="images/s01_overview.webp" width="1440" height="900" loading="lazy" alt="전체 화면 — 개요 · 면적 탭"><span class="pin" style="left:5.26%;top:13.49%">1</span><span class="pin" style="left:1.50%;top:18.82%">2</span><span class="pin" style="left:13.32%;top:25.27%">3</span><span class="pin" style="left:13.32%;top:31.79%">4</span><span class="pin" style="left:13.32%;top:45.43%">5</span><span class="pin" style="left:97.00%;top:96.00%">6</span></div><figcaption><span class="fno">S01</span>전체 화면 — 개요 · 면적 탭</figcaption><ol class="legend"><li><b>1</b><span>작업 탭: 개요 · 면적 · 피난 · 방화 · 승강기 · 검토서 미리보기 · 법적 근거 · 매뉴얼</span></li><li><b>2</b><span>요약 스트립: 연면적 · 건폐율 · 용적률 · 직통계단 2개소 · 승용 · 비상용이 입력할 때마다 갱신</span></li><li><b>3</b><span>근거 안내: 이 탭이 다루는 조문과 범위</span></li><li><b>4</b><span>결과 배너: 대지 · 건축면적 · 층수 · 높이와 연면적 · 건폐율 · 용적률</span></li><li><b>5</b><span>사업 정보: 사업명 · 건축주 · 위치 · 구조 · 작성자 · 작성일 — 검토서 표제로 들어감</span></li><li><b>6</b><span>오른쪽 아래 단추: 「건물개요」(다른 도구와 현장 정보 주고받기) · 「판정 안내」 창</span></li></ol></figure>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">탭</th><th class="">하는 일</th><th class="">본문</th></tr></thead><tbody><tr><td class="">📋 개요 · 면적</td><td class="">사업 정보, 구조 · 설비 조건, 대지 · 건축면적, 높이 · 층수, 층별 용도 · 면적, 노대, 용적률 제외</td><td class="">3-1~3-6</td></tr><tr><td class="">🔥 피난 · 방화</td><td class="">직통계단 조건 · 피난계단 조건 · 대피공간 · 완화 입력과 층별 직통계단 · 피난계단 · 방화구획 판정</td><td class="">3-7~3-8</td></tr><tr><td class="">🛗 승강기</td><td class="">승용승강기(별표 1의2) · 비상용 승강기(영 제90조 · 규칙 제9조) 대수와 계획 대수 판정</td><td class="">3-9</td></tr><tr><td class="">📄 검토서 미리보기</td><td class="">A4 건축 설계검토서 미리보기 · 인쇄/PDF · JPG 저장</td><td class="">3-10~3-11</td></tr><tr><td class="">⚖️ 법적 근거</td><td class="">면적 · 피난방화 · 승강기 근거 조문 요약</td><td class="">3-12</td></tr><tr><td class="">📘 매뉴얼</td><td class="">이 매뉴얼을 새 창으로 엽니다(인터넷 연결 필요)</td><td class="">1-3</td></tr></tbody></table></div></div>
+<h3 id="s1-2">1-2. 작업 탭·근거 표시</h3>
+<figure class="shot" id="fig-s02_tabs"><div class="frame"><img src="images/s02_tabs.webp" width="1440" height="162" loading="lazy" alt="헤더 — 작업 탭과 근거 표시"><span class="pin" style="left:6.93%;top:75.87%">1</span><span class="pin" style="left:14.55%;top:75.87%">2</span><span class="pin" style="left:22.18%;top:75.87%">3</span><span class="pin" style="left:28.28%;top:75.87%">4</span><span class="pin" style="left:37.80%;top:75.87%">5</span><span class="pin" style="left:87.77%;top:75.87%">6</span><span class="pin" style="left:82.39%;top:15.33%">7</span></div><figcaption><span class="fno">S02</span>헤더 — 작업 탭과 근거 표시</figcaption><ol class="legend"><li><b>1</b><span>개요 · 면적</span></li><li><b>2</b><span>피난 · 방화</span></li><li><b>3</b><span>승강기</span></li><li><b>4</b><span>검토서 미리보기</span></li><li><b>5</b><span>법적 근거</span></li><li><b>6</b><span>📘 매뉴얼 — 이 매뉴얼을 새 창으로(탭 막대 오른쪽 끝)</span></li><li><b>7</b><span>근거 법령 · 시행본 기준일</span></li></ol></figure>
+<p>헤더 오른쪽에는 근거 조문과 「2026.11.12. 시행본 기준」이 적혀 있습니다. 법령이 개정되면 이 표시와 4장 내용을 함께 확인하십시오.</p>
+<h3 id="s1-3">1-3. 설치·보관·매뉴얼</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">내용</th></tr></thead><tbody><tr><td class="">설치(선택)</td><td class="">크롬 · 엣지 주소창의 설치 아이콘 또는 화면 아래 설치 안내를 누르면 홈 화면 · 바탕화면에 앱으로 설치됩니다. 아이폰은 사파리 공유 단추 → 「홈 화면에 추가」</td></tr><tr><td class="">오프라인</td><td class="">한 번 연 뒤에는 인터넷이 끊겨도 검토 · 출력이 됩니다. 매뉴얼은 인터넷에 연결되어 있을 때만 열립니다(끊겨 있으면 「매뉴얼은 인터넷 연결 시 열립니다」 안내)</td></tr><tr><td class="">입력값 보관</td><td class="">입력값은 저장되지 않습니다. 창을 닫거나 새로 고치면 초기값으로 돌아가므로 결과는 검토서(PDF · JPG)로 남기십시오. 사업명 · 위치 · 건축주 · 작성자 · 연면적 · 층수는 「건물개요」 단추로 이 브라우저에 담아 두었다가 다른 MANMIN 도구에서 불러올 수 있습니다</td></tr><tr><td class="">업데이트</td><td class="">새 버전이 올라오면 다음 접속 때 자동으로 바뀝니다. 화면이 예전 그대로면 새로 고침(Ctrl+F5)</td></tr></tbody></table></div></div>
+</section>
+<section class="ch" id="ch2"><h2><span class="n">02</span>3분 따라하기</h2>
+<p class="lead">예제 A(초기값)로 6단계를 따라 하면 요약 스트립에 「연면적 4,600㎡ · 직통계단 2개소 대상 · 승용 1대」이 나옵니다. 계산 단추는 없습니다. 값을 바꾸는 즉시 판정이 바뀝니다.</p>
+<ol class="steps">
+<li><b class="t">사업 정보 · 구조 조건</b>「사업 정보」에 사업명 등을 넣고, 「구조 · 설비 조건」에서 주요구조부 내화 · 불연, 자동식 소화설비, 실내 마감 불연을 고릅니다. 예제는 내화 · 자동식 소화설비 있음입니다(<a href="#s3-1">3-1</a>).</li>
+<li><b class="t">대지 · 건축면적 · 높이</b>대지 수평투영면적, 외벽 중심선 면적, 처마 돌출, 1층 · 기준층 층고와 옥탑 면적을 넣습니다. 예제는 대지 1,150㎡ · 건축면적 522.4㎡(처마 산입 포함) · 높이 29.7m입니다(<a href="#s3-2">3-2</a> · <a href="#s3-3">3-3</a>).</li>
+<li><b class="t">층별 용도 · 면적</b>「층별 용도 · 면적」에 층마다 용도 · 바닥면적 · 거실면적을 넣습니다. 같은 층이 반복되면 「일괄 추가」를 씁니다. 예제는 지하 1층 주차, 1층 제1종 근생, 2층 제2종 근생, 3~8층 업무 각 500㎡입니다(<a href="#s3-4">3-4</a>).</li>
+<li><b class="t">결과 · 판정</b>요약 스트립과 결과 배너에 <b>연면적 4,600㎡ · 건폐율 45.43% · 용적률 347.83% · 승용 1대 · 직통계단 2개소 대상</b>이 표시됩니다(<a href="#s3-6">3-6</a>).</li>
+<li><b class="t">피난 · 승강기 탭 확인</b>「🔥 피난 · 방화」 탭에서 층별 직통계단 · 피난계단 · 방화구획을, 「🛗 승강기」 탭에서 필요 대수와 계획 대수 판정을 확인합니다(<a href="#s3-8">3-8</a> · <a href="#s3-9">3-9</a>).</li>
+<li><b class="t">검토서 출력</b>「📄 검토서 미리보기」 탭에서 「인쇄 / PDF 저장」 또는 「JPG 저장」으로 A4 검토서를 남깁니다(<a href="#s3-10">3-10</a>).</li>
+</ol>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">예제 A 결과</th><th class="">근거</th></tr></thead><tbody><tr><td class="">연면적 · 용적률 산정 연면적</td><td class="">4,600㎡ · 4,000㎡(지하층 600㎡ 제외)</td><td class="">영 제119조제1항제4호</td></tr><tr><td class="">건폐율 · 용적률</td><td class="">45.43% · 347.83%</td><td class="">한도 판정은 「국토이용」 도구</td></tr><tr><td class="">높이 · 층수</td><td class="">29.7m · 지상 8층(옥탑 층수 불산입)</td><td class="">제5호 · 제9호</td></tr><tr><td class="">직통계단 2개소</td><td class="">대상 — 3~8층 업무 거실 430㎡ ≥ 400㎡(제4호)</td><td class="">보행거리 50m(내화)</td></tr><tr><td class="">피난계단</td><td class="">5~8층 피난계단(5층 이상)</td><td class="">영 제35조제1항</td></tr><tr><td class="">방화구획</td><td class="">매층 · 10층 이하 3,000㎡(자동식 소화설비)</td><td class="">규칙 제14조제1항</td></tr><tr><td class="">승용승강기</td><td class="">1대 — 6층 이상 거실 1,290㎡(제2호 업무)</td><td class="">별표 1의2</td></tr><tr><td class="">비상용 승강기</td><td class="">대상 아님 — 높이 29.7m ≤ 31m</td><td class="">법 제64조제2항</td></tr></tbody></table></div></div></div>
+<div class="tip"><b>확인</b>따라 한 결과가 위 표와 같으면 준비가 끝난 것입니다. 다르면 「구조 · 설비 조건」의 체크, 피난층(기본 1층), 3~8층 거실면적 430㎡를 확인하십시오.</div>
+</section>
+<section class="ch" id="ch3"><h2><span class="n">03</span>화면별 기능 상세</h2>
+<p class="lead">개요 · 면적 탭은 왼쪽 열에 사업 정보 · 조건 · 대지 · 높이, 오른쪽 열에 층별 표 · 노대 · 용적률 제외가 있습니다. 이어서 피난 · 방화, 승강기, 검토서, 법적 근거 탭 순서로 설명합니다.</p>
+<h3 id="s3-1">3-1. 사업 정보·구조 조건</h3>
+<div class="pair">
+<figure class="shot" id="fig-s03_project"><div class="frame"><img src="images/s03_project.webp" width="526" height="342" loading="lazy" alt="사업 정보 카드"><span class="pin" style="left:4.01%;top:28.29%">1</span><span class="pin" style="left:4.01%;top:47.00%">2</span><span class="pin" style="left:51.35%;top:47.00%">3</span><span class="pin" style="left:4.01%;top:65.71%">4</span><span class="pin" style="left:4.01%;top:85.01%">5</span><span class="pin" style="left:51.35%;top:66.30%">6</span></div><figcaption><span class="fno">S03</span>사업 정보 카드</figcaption><ol class="legend"><li><b>1</b><span>사업명 — 검토서 「사 업 명」</span></li><li><b>2</b><span>건축주(발주처)</span></li><li><b>3</b><span>위치</span></li><li><b>4</b><span>구조 — 검토서 「구 조」(판정에는 쓰지 않음)</span></li><li><b>5</b><span>작성자 — 검토서 서명란</span></li><li><b>6</b><span>작성일 — 처음 열 때 오늘 날짜(「자동」)</span></li></ol></figure>
+<figure class="shot" id="fig-s04_cond"><div class="frame"><img src="images/s04_cond.webp" width="526" height="249" loading="lazy" alt="구조 · 설비 조건 카드"><span class="pin" style="left:4.01%;top:33.51%">1</span><span class="pin" style="left:4.01%;top:55.73%">2</span><span class="pin" style="left:4.01%;top:77.96%">3</span></div><figcaption><span class="fno">S04</span>구조 · 설비 조건 카드</figcaption><ol class="legend"><li><b>1</b><span>주요구조부 내화구조 또는 불연재료 — 보행거리 50m · 피난계단 면제 단서 · 방화구획 대상</span></li><li><b>2</b><span>스프링클러 등 자동식 소화설비 — 방화구획 면적 3배 · 직통계단 이격 1/3</span></li><li><b>3</b><span>벽 · 반자 실내 마감 불연 — 11층 이상 방화구획 500㎡(1,500㎡)</span></li></ol></figure>
+</div>
+<p>사업 정보는 판정에 영향을 주지 않고 검토서에만 들어갑니다. 「구조 · 설비 조건」의 세 체크는 피난 · 방화와 승강기 판정 전체에 쓰입니다.</p>
+<h3 id="s3-2">3-2. 대지·건축면적</h3>
+<figure class="shot" id="fig-s05_site"><div class="frame"><img src="images/s05_site.webp" width="526" height="577" loading="lazy" alt="대지 · 건축면적 카드"><span class="pin" style="left:4.01%;top:17.08%">1</span><span class="pin" style="left:51.35%;top:17.08%">2</span><span class="pin" style="left:4.01%;top:27.64%">3</span><span class="pin" style="left:4.01%;top:38.90%">4</span><span class="pin" style="left:4.01%;top:53.91%">5</span><span class="pin" style="left:4.01%;top:85.48%">6</span></div><figcaption><span class="fno">S05</span>대지 · 건축면적 카드</figcaption><ol class="legend"><li><b>1</b><span>대지 수평투영면적</span></li><li><b>2</b><span>건축선과 도로 사이 면적(제1호가목)</span></li><li><b>3</b><span>도시 · 군계획시설에 포함되는 대지(제1호나목 — 국계법 제47조제7항 설치 부지는 넣지 않음)</span></li><li><b>4</b><span>외벽 중심선으로 둘러싼 수평투영면적</span></li><li><b>5</b><span>처마 · 차양 · 부연 돌출 — 구분별 후퇴 거리(제2호가목 1~7)</span></li><li><b>6</b><span>건축면적 산입 제외 부분(제2호다목 1~12)</span></li></ol></figure>
+<ul><li>처마 등이 외벽 중심선에서 1m 이상 나오면 구분별 후퇴 거리(전통사찰 4m, 축사 3m(두 동 연결 6m), 한옥 · 충전시설 공동주택 · 제로에너지 · 수소충전 2m, 그 밖의 건축물 1m)만큼 물린 선까지 건축면적에 넣습니다. 「해당 길이」는 돌출이 있는 외벽 길이입니다.</li>
+<li>예제 A는 그 밖의 건축물 처마 1.2m × 12m → (1.2 − 1) × 12 = 2.4㎡를 더해 건축면적 522.4㎡입니다.</li></ul>
+<h3 id="s3-3">3-3. 높이·층수</h3>
+<figure class="shot" id="fig-s06_height"><div class="frame"><img src="images/s06_height.webp" width="526" height="497" loading="lazy" alt="높이 · 층수 카드"><span class="pin" style="left:4.01%;top:19.71%">1</span><span class="pin" style="left:51.35%;top:19.71%">2</span><span class="pin" style="left:4.01%;top:29.16%">3</span><span class="pin" style="left:4.01%;top:60.01%">4</span><span class="pin" style="left:4.01%;top:86.72%">5</span></div><figcaption><span class="fno">S06</span>높이 · 층수 카드</figcaption><ol class="legend"><li><b>1</b><span>1층 층고</span></li><li><b>2</b><span>기준층 층고(2층 이상 같은 층고로 계산)</span></li><li><b>3</b><span>높이 자동 계산 — 끄면 옥탑 제외 높이를 직접 입력</span></li><li><b>4</b><span>옥탑(승강기탑 · 계단탑 등) 수평투영면적 합계 · 높이</span></li><li><b>5</b><span>높이 · 층수 결과 — 옥탑 1/8(1/6) 판정 · 산입 높이</span></li></ol></figure>
+<ul><li>옥탑 면적이 건축면적의 1/8(사업계획승인 공동주택 전용 85㎡ 이하 1/6) 이하면 층수에 넣지 않고, 높이는 12m를 넘는 부분만 더합니다(영 제119조제1항제5호다목 · 제9호가목).</li>
+<li>장애인용 승강기의 승강기탑은 옥탑 면적에 넣지 않습니다(같은 항 제9호다목). 카드 안 안내문에도 적혀 있습니다.</li>
+<li>높이를 직접 넣으면 층별 높이를 알 수 없어 31m 넘는 층을 찾지 못합니다. 이때 비상용 승강기는 「확인 필요」로 표시됩니다(<a href="#s3-9">3-9</a>).</li></ul>
+<h3 id="s3-4">3-4. 층별 용도·면적</h3>
+<figure class="shot" id="fig-s07_floors"><div class="frame"><img src="images/s07_floors.webp" width="526" height="609" loading="lazy" alt="층별 용도 · 면적 카드"><span class="pin" style="left:4.01%;top:16.08%">1</span><span class="pin" style="left:16.18%;top:16.08%">2</span><span class="pin" style="left:56.86%;top:16.08%">3</span><span class="pin" style="left:73.97%;top:16.08%">4</span><span class="pin" style="left:6.10%;top:91.98%">5</span></div><figcaption><span class="fno">S07</span>층별 용도 · 면적 카드</figcaption><ol class="legend"><li><b>1</b><span>층 — 지하는 −1, −2(0층은 없음)</span></li><li><b>2</b><span>용도 — 영 제34조 · 제35조 · 별표 1의2 분류를 겸한 목록</span></li><li><b>3</b><span>바닥면적 — 연면적 · 피난계단 · 방화구획 · 비상용 승강기에 쓰임</span></li><li><b>4</b><span>거실면적 — 직통계단 2개소 · 승용승강기에 쓰임</span></li><li><b>5</b><span>일괄 추가 — 시작 층 ~ 끝 층을 같은 용도 · 면적으로 한 번에</span></li></ol></figure>
+<ul><li>한 층에 용도가 둘이면 같은 층 번호로 두 줄을 넣습니다. 층 합계는 자동으로 묶입니다.</li>
+<li>「＋ 층 · 용도 한 줄 추가」는 마지막 줄 다음 층을 만듭니다. 지하 1층 다음은 지상 1층입니다.</li>
+<li>거실은 거주 · 집무 · 작업 · 집회 · 오락 등에 쓰는 방입니다. 복도 · 계단 · 화장실 · 기계실 · 주차장은 거실이 아니므로 거실면적은 바닥면적보다 작거나 같게 넣습니다.</li></ul>
+<h3 id="s3-5">3-5. 노대·용적률 제외</h3>
+<div class="pair">
+<figure class="shot" id="fig-s08_balc"><div class="frame"><img src="images/s08_balc.webp" width="526" height="149" loading="lazy" alt="노대(발코니) 바닥면적 카드"></div><figcaption><span class="fno">S08</span>노대(발코니) 바닥면적 카드</figcaption></figure>
+<figure class="shot" id="fig-s09_farex"><div class="frame"><img src="images/s09_farex.webp" width="526" height="272" loading="lazy" alt="용적률 산정용 연면적 제외 카드"><span class="pin" style="left:4.01%;top:30.98%">1</span><span class="pin" style="left:4.01%;top:51.38%">2</span><span class="pin" style="left:51.35%;top:51.38%">3</span><span class="pin" style="left:4.01%;top:77.23%">4</span></div><figcaption><span class="fno">S09</span>용적률 산정용 연면적 제외 카드</figcaption><ol class="legend"><li><b>1</b><span>지상층 부속 주차장 면적 제외(제4호나목)</span></li><li><b>2</b><span>피난안전구역 면적(제4호마목)</span></li><li><b>3</b><span>경사지붕 아래 대피공간 면적(제4호바목)</span></li><li><b>4</b><span>용적률 산정 연면적 · 건폐율 · 용적률 결과</span></li></ol></figure>
+</div>
+<p>노대는 「노대 면적 − 접한 가장 긴 외벽 길이 × 1.5m」를 그 층 바닥면적에 더합니다(제3호나목). 더한 면적은 층 합계 · 연면적 · 피난계단 판정에 함께 들어갑니다.</p>
+<h3 id="s3-6">3-6. 요약 스트립·결과 배너</h3>
+<figure class="shot" id="fig-s10_banner"><div class="frame"><img src="images/s10_banner.webp" width="1440" height="200" loading="lazy" alt="요약 스트립과 결과 배너"><span class="pin" style="left:10.86%;top:6.31%">1</span><span class="pin" style="left:19.34%;top:6.31%">2</span><span class="pin" style="left:35.10%;top:6.31%">3</span><span class="pin" style="left:40.73%;top:6.31%">4</span><span class="pin" style="left:46.86%;top:6.31%">5</span><span class="pin" style="left:75.27%;top:70.45%">6</span><span class="pin" style="left:75.27%;top:85.28%">7</span></div><figcaption><span class="fno">S10</span>요약 스트립과 결과 배너</figcaption><ol class="legend"><li><b>1</b><span>연면적</span></li><li><b>2</b><span>건폐율 · 용적률</span></li><li><b>3</b><span>직통계단 2개소 대상 여부</span></li><li><b>4</b><span>승용승강기 필요 대수(대상 아님이면 「대상 아님」)</span></li><li><b>5</b><span>비상용 승강기 필요 대수(설치 제외 · 확인 필요 · 대상 아님)</span></li><li><b>6</b><span>연면적(배너)</span></li><li><b>7</b><span>건폐율 · 용적률(배너)</span></li></ol></figure>
+<p>요약 스트립은 어느 탭에서나 보입니다. 피난 · 승강기 탭으로 가지 않아도 입력을 바꾸면서 핵심 판정이 어떻게 바뀌는지 볼 수 있습니다.</p>
+<h3 id="s3-7">3-7. 피난·방화 입력</h3>
+<figure class="shot" id="fig-s11_egcond"><div class="frame"><img src="images/s11_egcond.webp" width="526" height="475" loading="lazy" alt="직통계단 조건 카드"><span class="pin" style="left:4.01%;top:20.60%">1</span><span class="pin" style="left:4.01%;top:43.85%">2</span><span class="pin" style="left:4.01%;top:72.53%">3</span><span class="pin" style="left:4.01%;top:85.38%">4</span><span class="pin" style="left:51.35%;top:85.38%">5</span></div><figcaption><span class="fno">S11</span>직통계단 조건 카드</figcaption><ol class="legend"><li><b>1</b><span>피난층 — 직접 지상으로 통하는 출입구가 있는 층(기본 1층)</span></li><li><b>2</b><span>반도체 · 디스플레이 · 이차전지 자동화 공장(자동식 소화설비) — 보행거리 75m(무인화 100m)</span></li><li><b>3</b><span>계획 최대 보행거리(선택) — 층별 한도와 비교</span></li><li><b>4</b><span>평면 최대 대각선 길이</span></li><li><b>5</b><span>2개소 출입구 간 직선거리 — 대각선의 1/2(자동식 소화설비 1/3) 이상</span></li></ol></figure>
+<div class="pair">
+<figure class="shot" id="fig-s12_stcond"><div class="frame"><img src="images/s12_stcond.webp" width="526" height="194" loading="lazy" alt="피난계단 · 특별피난계단 조건 카드"><span class="pin" style="left:4.01%;top:42.23%">1</span><span class="pin" style="left:4.01%;top:70.81%">2</span></div><figcaption><span class="fno">S12</span>피난계단 · 특별피난계단 조건 카드</figcaption><ol class="legend"><li><b>1</b><span>5층 이상 층 바닥면적 200㎡ 이내마다 방화구획(제35조제1항제2호 — 면제)</span></li><li><b>2</b><span>갓복도식 공동주택(특별피난계단 제외)</span></li></ol></figure>
+<figure class="shot" id="fig-s13_relax"><div class="frame"><img src="images/s13_relax.webp" width="526" height="749" loading="lazy" alt="아파트 대피공간 · 방화구획 완화 카드"><span class="pin" style="left:4.01%;top:10.95%">1</span><span class="pin" style="left:4.01%;top:19.15%">2</span><span class="pin" style="left:4.01%;top:30.30%">3</span></div><figcaption><span class="fno">S13</span>아파트 대피공간 · 방화구획 완화 카드</figcaption><ol class="legend"><li><b>1</b><span>아파트 4층 이상 각 세대가 2개 이상 직통계단을 쓸 수 없음 → 대피공간</span></li><li><b>2</b><span>대피공간 설치 방식 · 대신하는 구조(제5항)</span></li><li><b>3</b><span>방화구획 적용 제외 · 완화 부분(제2항 1~9호) — 검토서에 표기</span></li></ol></figure>
+</div>
+<h3 id="s3-8">3-8. 피난·방화 판정</h3>
+<figure class="shot" id="fig-s14_egtbl"><div class="frame"><img src="images/s14_egtbl.webp" width="526" height="412" loading="lazy" alt="직통계단 판정 (층별)"><span class="pin" style="left:4.01%;top:21.44%">1</span><span class="pin" style="left:4.01%;top:89.16%">2</span></div><figcaption><span class="fno">S14</span>직통계단 판정 (층별)</figcaption><ol class="legend"><li><b>1</b><span>층별 거실면적 · 2개소 판정 · 보행거리 한도 · 근거 호</span></li><li><b>2</b><span>2개소 종합 판정 · 출입구 간 이격 거리 판정</span></li></ol></figure>
+<div class="pair">
+<figure class="shot" id="fig-s15_stair"><div class="frame"><img src="images/s15_stair.webp" width="526" height="234" loading="lazy" alt="피난계단 · 특별피난계단 판정"><span class="pin" style="left:4.01%;top:35.48%">1</span></div><figcaption><span class="fno">S15</span>피난계단 · 특별피난계단 판정</figcaption><ol class="legend"><li><b>1</b><span>5층 이상 · 지하 2층 이하 층별 판정과 근거</span></li></ol></figure>
+<figure class="shot" id="fig-s16_fc"><div class="frame"><img src="images/s16_fc.webp" width="526" height="477" loading="lazy" alt="방화구획 판정"><span class="pin" style="left:4.01%;top:16.74%">1</span><span class="pin" style="left:4.01%;top:26.71%">2</span><span class="pin" style="left:4.01%;top:91.57%">3</span></div><figcaption><span class="fno">S16</span>방화구획 판정</figcaption><ol class="legend"><li><b>1</b><span>대상 여부(내화 · 불연 + 연면적 1,000㎡ 초과)</span></li><li><b>2</b><span>층별 구획 한도 · 최소 구획 수</span></li><li><b>3</b><span>아파트 대피공간 판정</span></li></ol></figure>
+</div>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">표시</th><th class="">뜻</th><th class="">색</th></tr></thead><tbody><tr><td class="">대상</td><td class="">그 층이 2개소 기준(제34조제2항 1~5호) 이상 또는 피난계단 · 방화구획 대상</td><td class="">빨강 배지</td></tr><tr><td class="">확인 필요</td><td class="">법령 문언만으로 정해지지 않는 경우 — 같은 호 용도가 합계로만 기준 이상, 4호에 1~3호 용도가 섞인 층, PC방 300㎡를 건물 합계로만 넘는 경우 등</td><td class="">노랑 배지</td></tr><tr><td class="">해당 없음</td><td class="">기준 미달</td><td class="">회색 배지</td></tr><tr><td class="">적합 · 부적합</td><td class="">계획 보행거리 · 이격 거리 · 계획 대수를 넣었을 때의 비교</td><td class="">초록 · 빨강</td></tr><tr><td class="">피난층</td><td class="">입력한 피난층 — 직통계단 판정 대상이 아님</td><td class="">회색</td></tr></tbody></table></div></div></div>
+<h3 id="s3-9">3-9. 승강기</h3>
+<div class="pair">
+<figure class="shot" id="fig-s17_elev"><div class="frame"><img src="images/s17_elev.webp" width="526" height="293" loading="lazy" alt="승용승강기 카드"><span class="pin" style="left:4.01%;top:28.96%">1</span><span class="pin" style="left:4.01%;top:54.34%">2</span><span class="pin" style="left:51.35%;top:54.34%">3</span><span class="pin" style="left:4.01%;top:71.92%">4</span></div><figcaption><span class="fno">S17</span>승용승강기 카드</figcaption><ol class="legend"><li><b>1</b><span>층수 6층 · 각 층 거실 300㎡ 이내마다 직통계단 — 설치 제외(영 제89조)</span></li><li><b>2</b><span>계획 8~15인승 대수</span></li><li><b>3</b><span>계획 16인승 이상 대수(2대로 봄)</span></li><li><b>4</b><span>설치 대상 · 6층 이상 거실면적(호별) · 필요 대수 · 적합 여부</span></li></ol></figure>
+<figure class="shot" id="fig-s18_em"><div class="frame"><img src="images/s18_em.webp" width="526" height="305" loading="lazy" alt="비상용 승강기 카드"><span class="pin" style="left:4.01%;top:25.71%">1</span><span class="pin" style="left:4.01%;top:70.32%">2</span><span class="pin" style="left:4.01%;top:46.06%">3</span><span class="pin" style="left:4.01%;top:85.07%">4</span></div><figcaption><span class="fno">S18</span>비상용 승강기 카드</figcaption><ol class="legend"><li><b>1</b><span>승용승강기를 비상용 구조로 함(영 제90조제1항 단서)</span></li><li><b>2</b><span>계획 대수</span></li><li><b>3</b><span>규칙 제9조제3호(31m 넘는 층 4개층 이하 · 각 층 바닥면적 합계 200㎡(불연 500㎡) 이내마다 방화구획)</span></li><li><b>4</b><span>높이 · 31m 넘는 층 · 최대 바닥면적 · 필요 대수</span></li></ol></figure>
+</div>
+<ul><li>승용승강기 대상은 법 제64조제1항의 6층 이상 · 연면적 2,000㎡ 이상입니다. 층수는 영 제119조 층수(옥탑 산입 여부 반영)로 봅니다.</li>
+<li>비상용 승강기는 높이 31m를 넘는 건축물에 대해 31m 넘는 각 층의 최대 바닥면적으로 대수를 정합니다. 규칙 제9조제1 · 2호(거실 외 용도 · 합계 500㎡ 이하)는 자동으로 판정해 「설치 제외」로 표시합니다.</li></ul>
+<h3 id="s3-10">3-10. 검토서 미리보기·출력</h3>
+<figure class="shot" id="fig-s19_a4"><div class="frame"><img src="images/s19_a4.webp" width="1440" height="900" loading="lazy" alt="검토서 미리보기 탭"><span class="pin" style="left:19.08%;top:26.49%">1</span><span class="pin" style="left:28.53%;top:26.49%">2</span><span class="pin" style="left:22.83%;top:37.69%">3</span></div><figcaption><span class="fno">S19</span>검토서 미리보기 탭</figcaption><ol class="legend"><li><b>1</b><span>인쇄 / PDF 저장 — 브라우저 인쇄 창(대상 「PDF로 저장」)</span></li><li><b>2</b><span>JPG 저장 — 쪽마다 한 장씩 이미지로</span></li><li><b>3</b><span>A4 검토서 미리보기</span></li></ol></figure>
+<p>A4 검토서는 내용 길이에 따라 여러 장으로 나뉩니다. 표의 행은 쪽 경계에서 잘리지 않고 다음 쪽으로 넘어가며, 서명란과 꼬리말은 마지막 장 맨 아래에 붙습니다.</p>
+<h3 id="s3-11">3-11. A4 검토서 구성</h3>
+<figure class="shot" id="fig-s20_a4page"><div class="frame"><img src="images/s20_a4page.webp" width="794" height="2342" loading="lazy" alt="A4 건축 설계검토서(예제 A)"><span class="pin" style="left:7.08%;top:5.71%">1</span><span class="pin" style="left:7.08%;top:12.77%">2</span><span class="pin" style="left:7.08%;top:37.87%">3</span><span class="pin" style="left:7.08%;top:52.66%">4</span><span class="pin" style="left:7.08%;top:60.39%">5</span><span class="pin" style="left:7.08%;top:75.19%">6</span><span class="pin" style="left:7.08%;top:80.82%">7</span><span class="pin" style="left:7.08%;top:86.22%">8</span></div><figcaption><span class="fno">S20</span>A4 건축 설계검토서(예제 A)</figcaption><ol class="legend"><li><b>1</b><span>사업 개요 · 검토조건(내화 · 자동식 소화설비 · 피난층)</span></li><li><b>2</b><span>1. 면적 · 높이 · 층수 — 산정식과 층별 표</span></li><li><b>3</b><span>2. 직통계단 — 층별 2개소 · 보행거리</span></li><li><b>4</b><span>3. 피난계단 · 특별피난계단</span></li><li><b>5</b><span>4. 방화구획 · 대피공간</span></li><li><b>6</b><span>5. 승강기 — 승용 · 비상용</span></li><li><b>7</b><span>유의사항 — 해석 · 범위 밖 안내</span></li><li><b>8</b><span>적용 법령 및 기준 · 개정 메모</span></li></ol></figure>
+<h3 id="s3-12">3-12. 법적 근거 탭·판정 안내</h3>
+<figure class="shot" id="fig-s21_reference"><div class="frame"><img src="images/s21_reference.webp" width="1068" height="672" loading="lazy" alt="법적 근거 탭"><span class="pin" style="left:1.50%;top:3.00%">1</span><span class="pin" style="left:51.15%;top:3.00%">2</span><span class="pin" style="left:1.50%;top:67.19%">3</span></div><figcaption><span class="fno">S21</span>법적 근거 탭</figcaption><ol class="legend"><li><b>1</b><span>면적 · 높이 · 층수(영 제119조)</span></li><li><b>2</b><span>피난 · 방화(영 제34 · 35 · 46조)</span></li><li><b>3</b><span>승강기(설비규칙 별표 1의2 · 영 제90조 · 규칙 제9조)</span></li></ol></figure>
+<figure class="shot" id="fig-s22_help_howto"><div class="frame"><img src="images/s22_help_howto.webp" width="820" height="819" loading="lazy" alt="판정 안내 창 — 이용방법"><span class="pin" style="left:2.84%;top:9.35%">1</span><span class="pin" style="left:14.06%;top:9.35%">2</span><span class="pin" style="left:23.29%;top:9.35%">3</span></div><figcaption><span class="fno">S22</span>판정 안내 창 — 이용방법</figcaption><ol class="legend"><li><b>1</b><span>이용방법</span></li><li><b>2</b><span>판정 구조</span></li><li><b>3</b><span>핵심 주의사항</span></li></ol></figure>
+<div class="pair">
+<figure class="shot" id="fig-s23_help_method"><div class="frame"><img src="images/s23_help_method.webp" width="820" height="821" loading="lazy" alt="판정 안내 창 — 판정 구조"></div><figcaption><span class="fno">S23</span>판정 안내 창 — 판정 구조</figcaption></figure>
+<figure class="shot" id="fig-s24_help_caution"><div class="frame"><img src="images/s24_help_caution.webp" width="820" height="581" loading="lazy" alt="판정 안내 창 — 핵심 주의사항"></div><figcaption><span class="fno">S24</span>판정 안내 창 — 핵심 주의사항</figcaption></figure>
+</div>
+<p>판정 안내 창은 오른쪽 아래 「판정 안내」 단추로 엽니다. Esc 또는 바깥을 누르면 닫힙니다.</p>
+<h3 id="s3-13">3-13. 입력 경고</h3>
+<figure class="shot" id="fig-s33_neg"><div class="frame"><img src="images/s33_neg.webp" width="1068" height="64" loading="lazy" alt="입력 경고 상자 — 0층 · 음수 · 거실 &amp;gt; 바닥 · 피난층 없음"></div><figcaption><span class="fno">S33</span>입력 경고 상자 — 0층 · 음수 · 거실 &gt; 바닥 · 피난층 없음</figcaption></figure>
+<p>음수 면적, 0층 줄, 거실면적이 바닥면적보다 큰 줄, 층별 표에 없는 피난층을 넣으면 개요 · 면적 탭 맨 위에 경고가 나오고 검토서 유의사항에도 「⚠ 입력 확인」으로 남습니다. 경고가 있는 채로 출력하지 마십시오.</p>
+<h3 id="s3-14">3-14. 모바일</h3>
+<div class="tri">
+<figure class="shot narrow" id="fig-s34_mobile_main"><div class="frame"><img src="images/s34_mobile_main.webp" width="390" height="844" loading="lazy" alt="휴대폰 — 첫 화면"></div><figcaption><span class="fno">S34</span>휴대폰 — 첫 화면</figcaption></figure>
+<figure class="shot narrow" id="fig-s35_mobile_input"><div class="frame"><img src="images/s35_mobile_input.webp" width="390" height="844" loading="lazy" alt="휴대폰 — 층별 표"></div><figcaption><span class="fno">S35</span>휴대폰 — 층별 표</figcaption></figure>
+<figure class="shot narrow" id="fig-s36_mobile_a4"><div class="frame"><img src="images/s36_mobile_a4.webp" width="390" height="844" loading="lazy" alt="휴대폰 — 검토서"></div><figcaption><span class="fno">S36</span>휴대폰 — 검토서</figcaption></figure>
+</div>
+<p>휴대폰에서는 카드가 한 줄로 쌓이고, 탭 막대는 좌우로 밀어 「📘 매뉴얼」까지 볼 수 있습니다. 검토서는 화면 폭에 맞게 줄여 보여 주며 출력물은 같은 A4입니다.</p>
+</section>
+<section class="ch" id="ch4"><h2><span class="n">04</span>기술기준 해설</h2>
+<p class="lead">도구가 쓰는 조문을 lawmcp(법제처 국가법령정보) 원문으로 확인한 내용입니다(조회 2026-11-26).</p>
+<h3 id="s4-1">4-1. 근거 법령</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">법령</th><th class="">MST · 시행일</th><th class="">쓰는 조문</th></tr></thead><tbody><tr><td class="">「건축법 시행령」</td><td class="">MST 291715 · 2026.11.12. 시행</td><td class="">제34조 · 제35조 · 제46조 · 제89조 · 제90조 · 제119조</td></tr><tr><td class="">「건축물의 피난ㆍ방화구조 등의 기준에 관한 규칙」</td><td class="">MST 291033 · 2026.10.6. 시행</td><td class="">제8조(직통계단 이격) · 제14조(방화구획)</td></tr><tr><td class="">「건축물의 설비기준 등에 관한 규칙」</td><td class="">MST 289011 · 2026.8.24. 시행</td><td class="">제5조 별표 1의2(승용승강기) · 제9조(비상용 설치 제외)</td></tr><tr><td class="">「건축법」</td><td class="">제49조 · 제64조 · 제84조</td><td class="">위임 근거(피난 · 방화 · 승강기 · 면적 산정)</td></tr></tbody></table></div></div></div>
+<h3 id="s4-2">4-2. 면적·높이·층수(영 제119조)</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">도구의 산정</th></tr></thead><tbody><tr><td class="">대지면적(제1호)</td><td class="">수평투영면적 − 건축선과 도로 사이 − 도시 · 군계획시설에 포함되는 대지(국계법 제47조제7항 설치 부지는 빼지 않음)</td></tr><tr><td class="">건축면적(제2호)</td><td class="">외벽 중심선 수평투영면적. 처마 등 1m 이상 돌출은 구분별 후퇴 거리만큼 물린 선(가목), 다목 1~12는 산입하지 않음</td></tr><tr><td class="">바닥면적(제3호)</td><td class="">벽 · 기둥 중심선. 노대는 「면적 − 최장 외벽 × 1.5m」 산입(나목), 필로티 · 승강기탑 · 장애인용 승강기 등은 불산입</td></tr><tr><td class="">연면적(제4호)</td><td class="">각 층 바닥면적 합계. 용적률 산정 때는 지하층 · 지상 부속 주차 · 피난안전구역 · 경사지붕 대피공간 제외</td></tr><tr><td class="">높이(제5호)</td><td class="">지표면 ~ 상단. 옥탑 1/8(1/6) 이하는 12m 넘는 부분만 산입. 장애인용 승강기탑(12m 이하)은 불산입</td></tr><tr><td class="">층수(제9호)</td><td class="">옥탑 1/8(1/6) 이하 · 지하층 · 장애인용 승강기탑은 불산입</td></tr></tbody></table></div></div></div>
+<h3 id="s4-3">4-3. 직통계단(영 제34조)</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">기준</th></tr></thead><tbody><tr><td class="">보행거리(제1항)</td><td class="">30m. 주요구조부 내화 · 불연 50m(16층 이상 공동주택의 16층 이상 층 40m). 지하층 공연장 · 집회장 · 관람장 · 전시장 바닥 합계 300㎡ 이상은 50m 완화 제외. 지정 공장(자동식 소화설비) 75m · 무인화 100m</td></tr><tr><td class="">2개소 — 1호</td><td class="">제2종 근생 공연장 · 종교집회장(각 300㎡), 문화 및 집회시설(전시장 · 동식물원 제외), 종교시설, 주점영업, 장례시설 — 그 층 해당 용도 바닥면적 200㎡ 이상</td></tr><tr><td class="">2개소 — 2호</td><td class="">다중 · 다가구주택, 입원실 정신과의원, PC방(해당 용도 바닥면적 합계 300㎡ 이상), 학원 · 독서실, 판매, 여객 운수, 의료(입원실 없는 치과병원 제외), 노유자 일부, 유스호스텔, 숙박 — 3층 이상 층 해당 용도 거실 200㎡ 이상</td></tr><tr><td class="">2개소 — 3호</td><td class="">공동주택(층당 4세대 이하 제외) · 오피스텔 — 그 층 해당 용도 거실 300㎡ 이상</td></tr><tr><td class="">2개소 — 4호</td><td class="">1~3호 용도로 쓰지 않는 3층 이상 층 — 거실 400㎡ 이상</td></tr><tr><td class="">2개소 — 5호</td><td class="">지하층 — 거실 200㎡ 이상</td></tr><tr><td class="">이격(규칙 제8조제2항)</td><td class="">2개소 출입구 간 거리 ≥ 평면 최대 대각선의 1/2(자동식 소화설비 1/3)</td></tr></tbody></table></div></div></div>
+<h3 id="s4-4">4-4. 피난계단(영 제35조)</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">조항</th><th class="">기준</th></tr></thead><tbody><tr><td class="">제1항</td><td class="">5층 이상 또는 지하 2층 이하 층의 직통계단 → 피난계단 또는 특별피난계단. 내화 · 불연이면서 5층 이상 층 바닥 합계 200㎡ 이하이거나 200㎡ 이내마다 방화구획이면 면제</td></tr><tr><td class="">제2항</td><td class="">11층(공동주택 16층) 이상 층 · 지하 3층 이하 층(각 바닥 400㎡ 미만 층 제외) → 특별피난계단. 갓복도식 공동주택 제외</td></tr><tr><td class="">제3항</td><td class="">판매시설 층의 직통계단 중 1개소 이상 특별피난계단</td></tr><tr><td class="">제5항</td><td class="">5층 이상 층의 전시장 · 동식물원 · 판매 · 여객 운수 · 운동 · 위락 · 관광휴게 · 생활권 수련시설 바닥 합계 2,000㎡ 초과 → 넘는 2,000㎡ 이내마다 1개소 추가(4층 이하의 층에는 쓰지 않는 피난계단 · 특별피난계단)</td></tr></tbody></table></div></div></div>
+<h3 id="s4-5">4-5. 방화구획·대피공간(영 제46조)</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">기준</th></tr></thead><tbody><tr><td class="">대상(제1항)</td><td class="">주요구조부 내화 · 불연 + 연면적 1,000㎡ 초과</td></tr><tr><td class="">10층 이하(규칙 제14조제1항제1호)</td><td class="">1,000㎡(자동식 소화설비 3,000㎡) 이내마다</td></tr><tr><td class="">매층(제2호)</td><td class="">매층 구획. 지하 1층에서 지상으로 직접 연결하는 경사로 부위는 제외</td></tr><tr><td class="">11층 이상(제3호)</td><td class="">200㎡(자동식 소화설비 600㎡). 실내 마감 불연이면 500㎡(1,500㎡)</td></tr><tr><td class="">필로티 주차(제4호)</td><td class="">필로티 등 구조 부분을 주차장으로 쓰면 다른 부분과 구획 — 검토서 유의사항에 안내</td></tr><tr><td class="">완화(영 제46조제2항)</td><td class="">1~9호 해당 부분은 체크해 검토서에 표기(9호 반도체공장 수직 통로는 2026.10.6. 신설)</td></tr><tr><td class="">대피공간(제4항)</td><td class="">아파트 4층 이상 층 각 세대가 2개 이상 직통계단을 쓸 수 없으면 발코니에 대피공간 — 바깥 공기 접함 · 방화구획 · 공동 3㎡ / 세대별 2㎡ 이상 · 60분+ 방화문. 제5항 구조(경량 경계벽 · 경계벽 피난구 · 하향식 피난구 · 고시 대체시설)면 제외</td></tr></tbody></table></div></div></div>
+<h3 id="s4-6">4-6. 승용승강기(설비규칙 별표 1의2)</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">6층 이상 거실면적 합계 · 용도</th><th class="">3,000㎡ 이하</th><th class="">3,000㎡ 초과</th></tr></thead><tbody><tr><td class="">1호 — 공연장 · 집회장 · 관람장, 판매, 의료</td><td class="">2대</td><td class="">2대 + 3,000㎡ 넘는 2,000㎡ 이내마다 1대</td></tr><tr><td class="">2호 — 전시장 · 동식물원, 업무, 숙박, 위락</td><td class="">1대</td><td class="">1대 + 3,000㎡ 넘는 2,000㎡ 이내마다 1대</td></tr><tr><td class="">3호 — 공동주택, 교육연구, 노유자, 그 밖의 시설</td><td class="">1대</td><td class="">1대 + 3,000㎡ 넘는 3,000㎡ 이내마다 1대</td></tr></tbody></table></div></div></div>
+<ul><li>비고 1: 8~15인승은 1대, 16인승 이상은 2대로 봅니다.</li>
+<li>비고 2: 같은 호 용도는 면적을 합해 한 용도로 보고, 다른 호가 섞이면 ① 용도별 대수 합계와 ② 전체 면적에 가장 강한 기준을 적용한 대수 중 <b>적은 대수</b>입니다.</li>
+<li>비고 3: 데이터센터는 서버실 · 전산실 면적을 뺀 거실면적으로 넣습니다.</li>
+<li>예제 확인: A 업무 1,290㎡ → 1대, B 업무 8,400㎡ → 1 + ⌈(8,400 − 3,000) ÷ 2,000⌉ = 4대, C 공동주택 6,300㎡ → 1 + ⌈(6,300 − 3,000) ÷ 3,000⌉ = 3대.</li></ul>
+<h3 id="s4-7">4-7. 비상용 승강기(영 제90조)</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">기준</th></tr></thead><tbody><tr><td class="">대상(법 제64조제2항)</td><td class="">높이 31m를 넘는 건축물</td></tr><tr><td class="">대수(영 제90조제1항)</td><td class="">31m 넘는 각 층 바닥면적 중 최대 1,500㎡ 이하 1대, 넘으면 1대 + 1,500㎡ 넘는 3,000㎡ 이내마다 1대</td></tr><tr><td class="">단서</td><td class="">법 제64조제1항 승용승강기를 비상용 구조로 하면 따로 두지 않음</td></tr><tr><td class="">설치 제외(설비규칙 제9조)</td><td class="">1호 31m 넘는 각 층을 거실 외 용도로 씀 · 2호 31m 넘는 각 층 바닥면적 합계 500㎡ 이하 · 3호 31m 넘는 층수 4개층 이하로서 각 층 바닥면적 합계 200㎡(불연 마감 500㎡) 이내마다 방화구획</td></tr></tbody></table></div></div></div>
+<h3 id="s4-8">4-8. 해석을 정한 부분</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">도구의 처리</th><th class="">비고</th></tr></thead><tbody><tr><td class="">31m 넘는 층</td><td class="">층 윗면(바닥 높이 + 층고)이 31m를 넘는 층으로 봅니다(보수적). 예제 B는 9~12층 4개층</td><td class="">관할 확인 필요</td></tr><tr><td class="">피난층</td><td class="">입력한 층 하나를 피난층으로 봅니다. 경사 대지에서 피난층이 둘 이상이면 판정 결과를 직접 보정하십시오</td><td class="">검토서 유의사항에 표기</td></tr><tr><td class="">PC방 300㎡</td><td class="">그 층 바닥 300㎡ 이상이면 2호 포함, 건물 합계로만 300㎡ 이상이면 「확인 필요」</td><td class="">해당 용도 바닥면적 합계 문언</td></tr><tr><td class="">같은 호 합계</td><td class="">같은 호 여러 용도가 하나씩은 기준 미달이고 합계로만 넘으면 「확인 필요」</td><td class="">「그 층에서 해당 용도로 쓰는」 문언</td></tr><tr><td class="">4호 혼재 층</td><td class="">3층 이상 층에 1~3호 용도가 섞이면 「확인 필요」</td><td class="">「쓰지 아니하는 층」 문언</td></tr><tr><td class="">판매 면제 층</td><td class="">판매 층이 제35조제1항 단서로 면제일 때 제3항 적용 여부 「확인 필요」</td><td class="">—</td></tr><tr><td class="">승용 층수</td><td class="">6층 이상 판정은 영 제119조 층수(옥탑 산입 여부 반영)</td><td class="">—</td></tr></tbody></table></div></div></div>
+<h3 id="s4-9">4-9. 개정 메모</h3>
+<div class="note"><b>📝 개정 메모 (확인 2026-11-26)</b>「건축법 시행령」이 2026.10.6. 개정되어 제46조제2항제9호(반도체공장 설비배관 수직 통로)가 신설됐고 공포한 날부터 시행 중입니다(부칙 제1조). 2027.4.7. 시행 예정인 것은 제61조제2항(일조 등)뿐이라 이 도구 범위 조문은 바뀌지 않습니다. 피난방화규칙 제14조제2항(2026.10.6.) · 설비규칙 별표 1의2(2026.8.24.) 개정분도 반영된 현행본 기준입니다.</div>
+<h3 id="s4-10">4-10. 다루지 않는 것</h3>
+<ul><li>건폐율 · 용적률 <b>한도</b>(용도지역 · 조례) — 「국토이용」 도구</li>
+<li>피난안전구역 설치(초고층 · 준초고층, 영 제34조제3 · 4항) · 피난용승강기(법 제64조제3항)</li>
+<li>피난계단 · 특별피난계단의 구조(피난방화규칙 제9조제2항), 계단 · 복도 너비, 출구 · 옥외 피난계단 · 옥상광장, 배연설비 · 비상조명</li>
+<li>내화구조 대상 · 내부 마감재료 · 건축물 높이 제한(가로구역 · 일조)</li>
+<li>요양병원 등 대피공간(영 제46조제6항)은 해당 여부 안내만 합니다.</li></ul>
+</section>
+<section class="ch" id="ch5"><h2><span class="n">05</span>실무 작업 방법</h2>
+<h3 id="s5-1">5-1. 단계별 절차</h3>
+<ol class="steps">
+<li><b class="t">조건 정하기</b>주요구조부 내화 · 불연, 스프링클러, 실내 마감 불연을 설계 방침대로 체크합니다. 이 셋이 보행거리 · 구획 면적 · 특별피난계단 판정을 바꿉니다.</li>
+<li><b class="t">면적표 옮기기</b>면적표(층별 바닥 · 거실)를 층별 표에 옮깁니다. 반복 층은 「일괄 추가」로 넣고 노대 · 처마는 별도 칸에 넣습니다.</li>
+<li><b class="t">면적 대조</b>연면적 · 건축면적 · 높이 · 층수를 면적표 · 단면도와 맞춰 봅니다. 다르면 노대 산입 · 옥탑 1/8 · 처마 후퇴를 다시 봅니다.</li>
+<li><b class="t">계단 계획 확인</b>층별 표에서 2개소 대상 층과 보행거리 한도를 평면과 비교하고, 대각선 · 출입구 거리를 넣어 이격을 판정합니다.</li>
+<li><b class="t">구획 · 승강기</b>방화구획 한도와 최소 구획 수, 승용 · 비상용 필요 대수를 계획과 비교합니다. 계획 대수를 넣으면 적합 · 부적합이 나옵니다.</li>
+<li><b class="t">출력 · 보관</b>「확인 필요」 항목을 메모한 뒤 검토서를 PDF로 저장해 설계 협의 자료로 씁니다.</li>
+</ol>
+<h3 id="s5-2">5-2. 제출 전 확인</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">확인</th><th class="">기준</th></tr></thead><tbody><tr><td class="">입력 경고 0건</td><td class="">개요 · 면적 탭 맨 위 경고 상자가 없을 것</td></tr><tr><td class="">피난층</td><td class="">실제 피난층과 같을 것(경사 대지는 보정)</td></tr><tr><td class="">거실면적</td><td class="">복도 · 계단 · 화장실 · 기계실을 뺀 값일 것</td></tr><tr><td class="">「확인 필요」</td><td class="">허가권자 협의 결과를 검토서 여백 또는 별지에 적을 것</td></tr><tr><td class="">범위 밖 항목</td><td class="">4-10의 항목은 따로 검토했을 것</td></tr></tbody></table></div></div>
+<h3 id="s5-3">5-3. 예제 B — 업무 고층</h3>
+<p>지하 2층 주차, 1층 제1종 근생, 2~12층 업무(각 1,500㎡ · 거실 1,200㎡), 내화 · 자동식 소화설비 · 실내 불연 마감. 연면적 21,600㎡ · 높이 44.1m · 지상 12층.</p>
+<figure class="shot" id="fig-s25_varB_area"><div class="frame"><img src="images/s25_varB_area.webp" width="1440" height="900" loading="lazy" alt="예제 B — 요약 스트립 · 결과 배너"><span class="pin" style="left:1.50%;top:18.82%">1</span><span class="pin" style="left:13.32%;top:31.79%">2</span></div><figcaption><span class="fno">S25</span>예제 B — 요약 스트립 · 결과 배너</figcaption><ol class="legend"><li><b>1</b><span>요약 스트립 — 승용 · 비상용 대수</span></li><li><b>2</b><span>결과 배너 — 연면적 · 건폐율 · 용적률</span></li></ol></figure>
+<div class="pair">
+<figure class="shot" id="fig-s26_varB_stair"><div class="frame"><img src="images/s26_varB_stair.webp" width="526" height="410" loading="lazy" alt="예제 B — 피난계단 · 특별피난계단"><span class="pin" style="left:4.01%;top:25.69%">1</span><span class="pin" style="left:4.01%;top:82.37%">2</span><span class="pin" style="left:4.01%;top:89.27%">3</span></div><figcaption><span class="fno">S26</span>예제 B — 피난계단 · 특별피난계단</figcaption><ol class="legend"><li><b>1</b><span>12층 — 11층 이상 · 400㎡ 이상 → 특별피난계단(제2항)</span></li><li><b>2</b><span>5층 — 5층 이상 → 피난계단(제1항)</span></li><li><b>3</b><span>지하 2층 — 지하 2층 이하 → 피난계단(제1항)</span></li></ol></figure>
+<figure class="shot" id="fig-s27_varB_fc"><div class="frame"><img src="images/s27_varB_fc.webp" width="526" height="607" loading="lazy" alt="예제 B — 방화구획"><span class="pin" style="left:4.01%;top:21.63%">1</span></div><figcaption><span class="fno">S27</span>예제 B — 방화구획</figcaption><ol class="legend"><li><b>1</b><span>11층 이상 불연 마감 · 자동식 소화설비 1,500㎡ / 10층 이하 3,000㎡</span></li></ol></figure>
+</div>
+<div class="pair">
+<figure class="shot" id="fig-s29_varB_elev"><div class="frame"><img src="images/s29_varB_elev.webp" width="526" height="293" loading="lazy" alt="예제 B — 승용승강기"><span class="pin" style="left:4.01%;top:71.92%">1</span></div><figcaption><span class="fno">S29</span>예제 B — 승용승강기</figcaption><ol class="legend"><li><b>1</b><span>6층 이상 거실 8,400㎡(2호 업무) → 4대</span></li></ol></figure>
+<figure class="shot" id="fig-s28_varB_em"><div class="frame"><img src="images/s28_varB_em.webp" width="526" height="331" loading="lazy" alt="예제 B — 비상용 승강기"><span class="pin" style="left:4.01%;top:80.65%">1</span></div><figcaption><span class="fno">S28</span>예제 B — 비상용 승강기</figcaption><ol class="legend"><li><b>1</b><span>31m 넘는 층 4개층 · 최대 1,500㎡ → 1대</span></li></ol></figure>
+</div>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">결과</th><th class="">근거</th></tr></thead><tbody><tr><td class="">피난계단</td><td class="">12 · 11층 특별피난계단 · 5~10층 · 지하 2층 피난계단</td><td class="">영 제35조제1 · 2항</td></tr><tr><td class="">방화구획</td><td class="">11 · 12층 1,500㎡ · 10층 이하 3,000㎡ · 매층</td><td class="">규칙 제14조제1항</td></tr><tr><td class="">승용승강기</td><td class="">4대 — 별표 1의2 제2호 — 6층 이상 거실면적 8400㎡</td><td class="">별표 1의2 제2호</td></tr><tr><td class="">비상용 승강기</td><td class="">1대 — 31m 넘는 층 4개층 · 최대 1,500㎡</td><td class="">영 제90조제1항제1호</td></tr></tbody></table></div></div></div>
+<h3 id="s5-4">5-4. 예제 C — 아파트 20층</h3>
+<p>지하 1층 주차 3,000㎡, 1~20층 공동주택(아파트, 각 500㎡ · 거실 420㎡), 내화 · 자동식 소화설비, 각 세대가 2개 이상 직통계단을 쓸 수 없음. 연면적 13,000㎡ · 높이 72.9m.</p>
+<figure class="shot" id="fig-s30_varC_eg"><div class="frame"><img src="images/s30_varC_eg.webp" width="526" height="1405" loading="lazy" alt="예제 C — 직통계단 판정"><span class="pin" style="left:4.01%;top:25.93%">1</span><span class="pin" style="left:4.01%;top:30.40%">2</span></div><figcaption><span class="fno">S30</span>예제 C — 직통계단 판정</figcaption><ol class="legend"><li><b>1</b><span>16층 — 16층 이상 공동주택 보행거리 40m</span></li><li><b>2</b><span>15층 — 보행거리 50m</span></li></ol></figure>
+<div class="pair">
+<figure class="shot" id="fig-s31_varC_stair"><div class="frame"><img src="images/s31_varC_stair.webp" width="526" height="659" loading="lazy" alt="예제 C — 피난계단 · 특별피난계단"><span class="pin" style="left:4.01%;top:43.88%">1</span><span class="pin" style="left:4.01%;top:50.78%">2</span></div><figcaption><span class="fno">S31</span>예제 C — 피난계단 · 특별피난계단</figcaption><ol class="legend"><li><b>1</b><span>16층 이상 — 공동주택 특별피난계단(제2항)</span></li><li><b>2</b><span>15층 — 피난계단(제1항)</span></li></ol></figure>
+<figure class="shot" id="fig-s32_varC_fc"><div class="frame"><img src="images/s32_varC_fc.webp" width="526" height="806" loading="lazy" alt="예제 C — 방화구획 · 대피공간"><span class="pin" style="left:4.01%;top:93.23%">1</span></div><figcaption><span class="fno">S32</span>예제 C — 방화구획 · 대피공간</figcaption><ol class="legend"><li><b>1</b><span>아파트 대피공간 — 공동 3㎡ / 세대별 2㎡ 이상</span></li></ol></figure>
+</div>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">결과</th><th class="">근거</th></tr></thead><tbody><tr><td class="">보행거리</td><td class="">16~20층 40m · 2~15층 50m</td><td class="">영 제34조제1항</td></tr><tr><td class="">직통계단 2개소</td><td class="">2~20층 대상 — 공동주택 거실 420㎡ ≥ 300㎡(3호)</td><td class="">영 제34조제2항제3호</td></tr><tr><td class="">피난계단</td><td class="">16~20층 특별피난계단 · 5~15층 피난계단</td><td class="">영 제35조제1 · 2항</td></tr><tr><td class="">대피공간</td><td class="">설치 — 바깥 공기 · 방화구획 · 공동 3㎡ 이상 · 60분+ 방화문</td><td class="">영 제46조제4항</td></tr><tr><td class="">승용승강기</td><td class="">3대 — 별표 1의2 제3호 — 6층 이상 거실면적 6300㎡</td><td class="">별표 1의2 제3호</td></tr><tr><td class="">비상용 승강기</td><td class="">1대 — 31m 넘는 층 12개층 · 최대 500㎡</td><td class="">영 제90조제1항제1호</td></tr></tbody></table></div></div></div>
+</section>
+<section class="ch" id="ch6"><h2><span class="n">06</span>문제 해결·FAQ</h2>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">증상</th><th class="">해결</th></tr></thead><tbody><tr><td class="">직통계단 2개소가 「확인 필요」다</td><td class="">같은 호 용도가 합계로만 기준을 넘거나, 4호 층에 1~3호 용도가 섞였거나, PC방이 건물 합계로만 300㎡를 넘는 경우입니다. 층별 표의 근거 문구를 보고 허가권자에 확인하십시오(<a href="#s4-8">4-8</a>).</td></tr><tr><td class="">5층인데 피난계단이 「면제」다</td><td class="">내화 · 불연이고 5층 이상 층 바닥 합계 200㎡ 이하이거나, 「5층 이상 200㎡ 이내마다 방화구획」을 체크한 경우입니다(영 제35조제1항 단서).</td></tr><tr><td class="">6층인데 승용승강기가 대상 아님이다</td><td class="">연면적 2,000㎡ 미만이거나, 6층 건축물로서 「각 층 거실 300㎡ 이내마다 직통계단」을 체크했거나(영 제89조), 옥탑이 층수에 들어가지 않아 5층으로 계산된 경우입니다.</td></tr><tr><td class="">비상용이 「확인 필요」다</td><td class="">높이를 직접 입력해 31m 넘는 층을 찾지 못한 경우입니다. 「높이 자동 계산」을 켜고 1층 · 기준층 층고를 넣으십시오.</td></tr><tr><td class="">비상용이 「설치 제외」다</td><td class="">31m 넘는 층이 모두 거실 외 용도이거나 그 층 바닥 합계가 500㎡ 이하입니다(설비규칙 제9조제1 · 2호).</td></tr><tr><td class="">연면적이 면적표와 다르다</td><td class="">노대 산입분이 더해졌거나 같은 층 줄이 중복됐습니다. A4 층별 표의 「노대 산입」 칸을 보십시오.</td></tr><tr><td class="">피난층이 2층이다</td><td class="">「직통계단 조건」의 피난층 칸을 바꾸면 그 층이 피난층으로 표시되고 1층도 직통계단 판정 대상이 됩니다.</td></tr><tr><td class="">건폐율 · 용적률 적합 여부가 안 나온다</td><td class="">이 도구는 값만 계산합니다. 한도 판정은 「국토이용」 도구를 쓰십시오.</td></tr><tr><td class="">매뉴얼이 안 열린다</td><td class="">매뉴얼은 인터넷 연결이 필요합니다. 오프라인이면 「매뉴얼은 인터넷 연결 시 열립니다」가 표시됩니다.</td></tr><tr><td class="">예전 화면이 보인다</td><td class="">새로 고침(Ctrl+F5) 하거나, 설치한 앱이면 한 번 닫았다가 다시 엽니다.</td></tr></tbody></table></div></div></div>
+</section>
+<section class="ch" id="ch7"><h2><span class="n">A</span>부록</h2>
+<h3 id="a1">A1. 예제 입력값</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">항목</th><th class="">예제 A(초기값)</th><th class="">예제 B</th><th class="">예제 C</th></tr></thead><tbody><tr><td class="">사업명</td><td class="">만민 업무시설 신축공사</td><td class="">만민타워 신축공사</td><td class="">만민아파트 신축공사</td></tr><tr><td class="">조건</td><td class="">내화 · 자동식 소화설비</td><td class="">내화 · 자동식 소화설비 · 불연 마감</td><td class="">내화 · 자동식 소화설비 · 2개 직통계단 사용 불가</td></tr><tr><td class="">대지 · 외벽 중심선</td><td class="">1,150㎡ · 520㎡ + 처마 1.2m × 12m</td><td class="">4,000㎡ · 1,600㎡ + 처마</td><td class="">4,000㎡ · 600㎡ + 처마</td></tr><tr><td class="">층별</td><td class="">지하 1층 주차 600 · 1층 1종 근생 500(거실 420) · 2층 2종 근생 500(420) · 3~8층 업무 500(430)</td><td class="">지하 1 · 2층 주차 1,800 · 1층 1종 근생 1,500(1,200) · 2~12층 업무 1,500(1,200)</td><td class="">지하 1층 주차 3,000 · 1~20층 아파트 500(420)</td></tr><tr><td class="">층고 · 옥탑</td><td class="">1층 4.5m · 기준층 3.6m · 옥탑 45㎡</td><td class="">같음</td><td class="">같음</td></tr><tr><td class="">계획 승강기</td><td class="">승용 1대</td><td class="">승용 4대 · 비상용 1대</td><td class="">승용 3대 · 비상용 1대</td></tr><tr><td class="">결과</td><td class=""><b>4,600㎡ · 347.83% · 승용 1대</b></td><td class=""><b>21,600㎡ · 승용 4대 · 비상용 1대</b></td><td class=""><b>13,000㎡ · 승용 3대 · 비상용 1대</b></td></tr></tbody></table></div></div></div>
+<h3 id="a2">A2. 버전 변경 내역</h3>
+<div class="k1"><div class="tbl"><table><thead><tr><th class="">버전</th><th class="">내용</th></tr></thead><tbody><tr><td class="">Ver-6.1 · v6.1.1 (2026-11-26)</td><td class="">사용자 매뉴얼 연결 — 탭 막대 「📘 매뉴얼」(매뉴얼은 오프라인 저장 안 함) · 표기 정리: 검토서 JPG 저장 창 「검토서」, 비상용 설치 제외 제3호 「각 층 바닥면적 합계」, 대지면적 국계법 제47조제7항 부지 안내 — 판정 · 계산 변화 없음</td></tr><tr><td class="">Ver-6.1 · v6.1.0 (2026-11-26)</td><td class="">첫 공개 — 면적 · 높이 · 층수(영 제119조), 직통계단 · 피난계단 · 방화구획(영 제34 · 35 · 46조), 승용 · 비상용 승강기(별표 1의2 · 영 제90조). Codex · Gemini 교차검증 13건 반영</td></tr></tbody></table></div></div>
+<h3 id="a3">A3. 용어</h3>
+<div class="brk"><div class="k1"><div class="tbl"><table><thead><tr><th class="">용어</th><th class="">뜻</th></tr></thead><tbody><tr><td class="">피난층</td><td class="">직접 지상으로 통하는 출입구가 있는 층 및 피난안전구역(영 제34조제1항)</td></tr><tr><td class="">직통계단</td><td class="">피난층 또는 지상으로 바로 통하는 계단(경사로 포함)</td></tr><tr><td class="">거실</td><td class="">거주 · 집무 · 작업 · 집회 · 오락 등에 쓰는 방(법 제2조제1항제6호)</td></tr><tr><td class="">보행거리</td><td class="">거실 각 부분에서 가장 가까운 직통계단까지 실제로 걷는 거리</td></tr><tr><td class="">방화구획</td><td class="">내화구조 바닥 · 벽과 방화문 · 자동방화셔터로 나눈 구역(영 제46조제1항)</td></tr><tr><td class="">특별피난계단</td><td class="">건축물 내부와 계단실을 노대 또는 배연설비가 있는 3㎡ 이상 부속실 등을 거쳐 연결하는 피난계단(피난방화규칙 제9조제2항제3호)</td></tr><tr><td class="">옥탑</td><td class="">승강기탑 · 계단탑 · 망루 · 장식탑 등 옥상 부분</td></tr><tr><td class="">갓복도식</td><td class="">각 층 계단실 · 승강기에서 각 세대로 통하는 복도의 한쪽 면이 외기에 개방된 공동주택(피난방화규칙 제9조제4항)</td></tr></tbody></table></div></div></div>
+</section></main></div>
+<footer class="foot">© 2026 김만민 건축사 · ㈜대성건축사사무소 · 건축 설계검토 사용자 매뉴얼 Ver-6.1 · 건축법 시행령 제34 · 35 · 46 · 89 · 90 · 119조 · 피난방화규칙 제8 · 14조 · 설비규칙 제9조 · 별표 1의2 <span class="rev">· 화면 대응 개정 2026-10-12</span> <span class="rev">· 디자인 개정 2026-10-26</span></footer>
+<div class="pfoot"><span>건축 설계검토 사용자 매뉴얼 Ver-6.1</span><span>2026-11-26</span></div>
+<div id="lb" role="dialog" aria-label="그림 확대"><img alt=""></div>
+<button class="totop" aria-label="맨 위로">↑</button>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.querySelectorAll('figure.shot .frame').forEach(function(f){f.addEventListener('click',function(){li.src=f.querySelector('img').src;li.alt=f.querySelector('img').alt;lb.classList.add('open');});});
+  lb.addEventListener('click',function(){lb.classList.remove('open');li.removeAttribute('src');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+  document.querySelector('.totop').addEventListener('click',function(){window.scrollTo(0,0);});
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('section.ch,h3[id]').forEach(function(s){io.observe(s);});
+  }
+})();
+/* 좁은 화면 표 쌓기 준비: 숫자 칸이 없는 표에 stack 표시, 각 칸에 머리글(data-th) 복사 */
+(function(){document.querySelectorAll('.tbl').forEach(function(t){var tb=t.querySelector('table');if(!tb||!tb.tHead)return;
+ if(tb.querySelector('td.num,th.num'))return;var hs=[].map.call(tb.tHead.rows[0].cells,function(c){return c.textContent.trim()});
+ [].forEach.call(tb.tBodies[0].rows,function(r){[].forEach.call(r.cells,function(c,i){if(hs[i])c.setAttribute('data-th',hs[i])})});t.classList.add('stack');if(hs.length===2)t.classList.add('c2')})})();
+/* v-mh1 D3 읽기 진행 막대 · D4 좁은 화면 목차 접힘 */
+(function(){var b=document.querySelector('.mh-prog i');if(b){var f=function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?h.scrollTop/m*100:0)+'%';};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();}
+ var d=document.querySelector('nav.toc details'),mq=matchMedia('(max-width:1024px)');if(d){var s=function(){d.open=!mq.matches;};s();(mq.addEventListener?mq.addEventListener('change',s):mq.addListener(s));
+ d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)d.open=false;});});}})();
+</script>
+</body></html>
