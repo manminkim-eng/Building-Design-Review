@@ -744,7 +744,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
 @media (max-width:600px){ .fg-grid{grid-template-columns:1fr;} .fg-a4{grid-template-columns:repeat(2,1fr);} }
 @media print{ #fg-modal,.bff-figbtn,.bff-figopt{display:none!important;} .fg-a4{grid-template-columns:repeat(2,1fr);} .fg{border-color:#999;} }
 </style>
-<style id="bdr-css">/* 건축 설계검토 v6.1.1 (2026-11-26 — 매뉴얼 단추 · F14 표기) · v6.1.0 (2026-11-26) — 도구 고유 규칙. 틀: 편의시설 v6.1.6(sif-* 공통 이름 그대로). 추가만 한다. 표에 min-width 를 걸지 않는다(§3-10). */
+<style id="bdr-css">/* 건축 설계검토 v6.1.2 (2026-11-26 — A4 판정 배지 선걸림 정정) · v6.1.1 (2026-11-26 — 매뉴얼 단추 · F14 표기) · v6.1.0 (2026-11-26) — 도구 고유 규칙. 틀: 편의시설 v6.1.6(sif-* 공통 이름 그대로). 추가만 한다. 표에 min-width 를 걸지 않는다(§3-10). */
 .bdr-fl-head,.bdr-fl-row{display:grid;grid-template-columns:58px minmax(0,1fr) 84px 84px 30px;gap:6px;align-items:center;}
 .bdr-fl-head{font-size:11px;font-weight:800;color:#785a28;margin-bottom:4px;padding:0 2px;}
 .bdr-fl-row{margin-bottom:6px;}
@@ -782,6 +782,9 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
   .bdr-tbl{font-size:10.5px;}
 }
 @media print{ .bdr-b{border-width:1px;} }
+/* v6.1.2 — A4 표 판정 칸(62 · 58px)에서 「해당 없음」 · 「확인 필요」 배지(54.6px)가 칸 좌우 여백에 밀려 테두리에 닿거나 넘던 것(인쇄 · JPG)을 정정. 계산 불변. */
+.a4-tbl td:has(> .bdr-b){padding-left:3px;padding-right:3px;}
+.a4-tbl .bdr-b{padding:1px 5px;}
 </style>
 
 </head>
@@ -1337,7 +1340,7 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;backgrou
 <script>
 /*ENGINE-BEGIN*/
 /* ══════════════════════════════════════════════════════════════
-   건축 설계검토 (면적 · 피난방화 · 승강기) v6.1.1 (2026-11-26 F14 표기 — 계산 변화 없음) · v6.1.0 (2026-11-26) — 법령 데이터 · 계산 엔진
+   건축 설계검토 (면적 · 피난방화 · 승강기) v6.1.2 (2026-11-26 A4 배지 여백 — 계산 변화 없음) · v6.1.1 (2026-11-26 F14 표기 — 계산 변화 없음) · v6.1.0 (2026-11-26) — 법령 데이터 · 계산 엔진
    근거(lawmcp 법제처 원문 조회 2026-11-26):
    · 「건축법」 MST 288701 [시행 2026-11-12] 제49조 · 제64조 · 제84조
    · 「건축법 시행령」 MST 291715 [시행 2026-11-12] 제34조 · 제35조 · 제46조 · 제89조 · 제90조 · 제119조
