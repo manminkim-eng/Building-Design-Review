@@ -2,6 +2,10 @@
 
 라이브: https://manminkim-eng.github.io/Building-Design-Review/
 
+## v6.1.8 (2026-12-14) — 화면: 입력칸 · 선택칸 크기 · 글꼴 통일(공통 원본 MM-INPUT v1.0 — PC 38px · 12px / 휴대폰 40px · 14px / 표 안 28px · 11px)
+
+- 계산 · 인쇄 불변
+
 ## v6.1.7 (2026-12-14) — 인쇄에서 공사명의 ○○ 등 뜻이 있는 기호가 지워지지 않게 함
 
 - 계산 불변
