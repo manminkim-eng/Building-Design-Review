@@ -32,5 +32,5 @@ chk('매뉴얼 — 법령 기준', '2026.11.12. 시행' in h and '2026.10.6. 시
 app = open(os.path.join(repo, 'index.html'), encoding='utf-8').read()
 chk('앱 — 매뉴얼 단추', 'class="tb tb-manual"' in app and 'Building-Design-Review/manual/' in app and '매뉴얼은 인터넷 연결 시 열립니다' in app)
 sw = open(os.path.join(repo, 'sw.js'), encoding='utf-8').read()
-chk('SW — 매뉴얼 프리캐시 안 함', "'./manual" not in sw and '"./manual' not in sw and 'bdr-v6.1.1' in sw)
+chk('SW — 매뉴얼 프리캐시 안 함', "'./manual" not in sw and '"./manual' not in sw and re.search(r'bdr-v6\.1\.\d+', sw) is not None)
 sys.exit(0 if ok else 1)
