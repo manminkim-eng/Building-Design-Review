@@ -35,7 +35,7 @@ const SHOTS=[
  {id:'s03_project',tab:'area',clip:'card:사업 정보',m:[['#projectName','사업명'],['#client','건축주'],['#siteLoc','위치'],['#structure','구조'],['#author','작성자'],['#reportDate','작성일']]},
  {id:'s04_cond',tab:'area',clip:'card:구조 · 설비 조건',m:[['wrap:fireOn','주요구조부 내화 · 불연'],['wrap:spOn','자동식 소화설비'],['wrap:noncombOn','실내 마감 불연']]},
  {id:'s05_site',tab:'area',clip:'card:대지 · 건축면적',m:[['#siteRaw','대지 수평투영면적'],['#setback','건축선 후퇴'],['#cityPlan','도시 · 군계획시설'],['#bWall','외벽 중심선 면적'],['#eavesList','처마 · 차양 돌출'],['#bExList','산입 제외 부분']]},
- {id:'s06_height',tab:'area',clip:'card:높이 · 층수',m:[['#h1','1층 층고'],['#hs','기준층 층고'],['wrap:hAuto','높이 자동 계산'],['#phA','옥탑 수평투영면적'],['#hInfo','높이 · 층수 결과']]},
+ {id:'s06_height',tab:'area',clip:'card:높이 · 층수',m:[['#h1','1층 층고'],['#hs','기준층 층고'],['wrap:hAuto','높이 자동 계산'],['#phA','옥탑 수평투영면적'],['#phF','옥탑 층수'],['#hInfo','높이 · 층수 결과']]},
  {id:'s07_floors',tab:'area',clip:'card:층별 용도 · 면적',m:[['#fl0','층'],['#u0','용도'],['#a0','바닥면적'],['#r0','거실면적'],['#bkFrom','일괄 추가']]},
  {id:'s08_balc',tab:'area',clip:'card:노대(발코니) 바닥면적',m:[]},
  {id:'s09_farex',tab:'area',clip:'card:용적률 산정용 연면적 제외',m:[['wrap:parkAux','지상 부속 주차 제외'],['#refuge','피난안전구역'],['#slopeRefuge','경사지붕 대피공간'],['#aInfo','용적률 산정 결과']]},
