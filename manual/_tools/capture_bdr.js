@@ -2,6 +2,7 @@
 // 2026-11-26 Ver-6.1(v6.1.1) 첫 작성 — 편의시설 capture_bff.js 규격: 1440×900 · DSF 1.25 · _marks.json(번호 배지 % 좌표) · _example.json(예제 검증값) · 날짜 고정 2026-11-26
 // 쇼츠용 좁은 화면: MM_VW=720 MM_VH=1280 MM_DSF=2 MM_NOMOBILE=1
 const {chromium}=require(process.env.MM_PW||'playwright');const fs=require('fs');const path=require('path');const {setup,server}=require('./serve');
+const MMC=require('./mm_cover_hide.js');   // MM-MANUAL v1.5(72 원본) — 갑지는 기본 보임, A4 한 장 통째 그림만 cover:false 로 숨김
 const repo=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mkdirSync(out,{recursive:true});
 const VW=+(process.env.MM_VW||1440),VH=+(process.env.MM_VH||900),DSF=+(process.env.MM_DSF||1.25),PORT=+(process.env.MM_PORT||8923);
 /* 예제 A = 앱 초기값: 지하 1층 주차 600㎡ · 1층 제1종 근생 · 2층 제2종 근생 · 3~8층 업무 각 500㎡ · 내화 · 연면적 4,600㎡
@@ -67,7 +68,7 @@ const SHOTS=[
 (async()=>{
  const s=await server(repo,PORT);const b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:VW,height:VH},deviceScaleFactor:DSF,serviceWorkers:'block'});await setup(ctx);
- const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ const pg=await ctx.newPage();await MMC.init(pg);const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.addInitScript(FREEZE);
  await pg.goto(`http://127.0.0.1:${PORT}/index.html`);await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(3000);
  await pg.addStyleTag({content:'#toast,.toast,.mm-toast{display:none!important}'});
@@ -79,7 +80,7 @@ const SHOTS=[
    L:{elev:L.elev?{target:L.elev.target,need:L.elev.need,plan:L.elev.plan,ok:L.elev.ok,g:L.elev.g,how:L.elev.how}:null,em:L.em?{hi:L.em.hi,unk:!!L.em.unk,need:L.em.need,needRaw:L.em.needRaw,maxA:L.em.maxA,over:L.em.over,ex:L.em.ex,plan:L.em.plan,ok:L.em.ok}:null},
    W:R.W||[],nw:s.nw||[],info:{eg:q('egInfo'),el:q('elInfo'),em:q('emInfo'),fc:q('fcInfo'),ref:q('refInfo'),h:q('hInfo'),a:q('aInfo'),warn:q('inWarn')}};});
  const ex={A:await readEx()};const meta={};
- for(const S of SHOTS){
+ for(const S of SHOTS){await MMC.set(pg,S.cover!==false);
   if(S.tab){await pg.evaluate(t=>{switchTab(t);window.scrollTo(0,0);},S.tab);await pg.waitForTimeout(600);}
   if(S.pre){try{await pg.evaluate(S.pre);}catch(e){errs.push(S.id+' pre '+e.message);}}
   await pg.waitForTimeout(S.wait||700);
@@ -106,7 +107,7 @@ const SHOTS=[
  }
  if(!process.env.MM_NOMOBILE){
  const mctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,serviceWorkers:'block',isMobile:true,hasTouch:true});await setup(mctx);
- const mp=await mctx.newPage();await mp.addInitScript(FREEZE);
+ const mp=await mctx.newPage();await MMC.init(mp);await mp.addInitScript(FREEZE);
  await mp.goto(`http://127.0.0.1:${PORT}/index.html`);await mp.waitForTimeout(3000);
  await mp.screenshot({path:path.join(out,'s34_mobile_main.png')});meta['s34_mobile_main']={w:390,h:844,marks:[]};
  await mp.evaluate(()=>{const h=[...document.querySelectorAll('.card-title')].find(e=>e.textContent.trim()==='층별 용도 · 면적').closest('.card');window.scrollTo(0,h.getBoundingClientRect().top+scrollY-120);});await mp.waitForTimeout(600);
